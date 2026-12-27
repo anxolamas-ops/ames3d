@@ -1,0 +1,33 @@
+export const ISOLATED_HOUSE = {
+  ref: '8712102NH2581S',
+  source: {
+    src: 'fotos_catastro/8712102NH2581S.jpg',
+    sha256: 'e8de60e8faefbd85a50d203f3450e03b752c8511baeec2cb3277503073337d44',
+    dateLabel: 'FEBRERO 2015',
+    placement: 'approximate',
+  },
+  footprint: [[-79.57, -1169.16], [-85.61, -1167.94], [-87.65, -1178.33], [-78.68, -1180.1], [-76.88, -1171.26], [-79.82, -1170.71]],
+  parcel: [[-71.3, -1206.4], [-68.7, -1194.8], [-62.7, -1166.2], [-126, -1155.3], [-131.2, -1177.7], [-134.1, -1190.8]],
+  site: {
+    unconfirmedLegacyHorreos: [[-77.84, -1168.18, 3.11, 1.34, -0.7854, 69.81, 5.29]],
+    palm: [-70.99, -1172.09],
+    tree: [-87, -1184],
+    fence: [[-95, -1188], [-71, -1192]],
+    lawn: [[-96, -1193], [-71, -1197], [-64, -1168], [-72, -1166], [-76.85, -1171.26], [-78.66, -1180.13], [-87.67, -1178.35], [-96, -1177]],
+  },
+  base: 69.05,
+  eave: 75.19,
+  roof: [-82.12, -1174.03, 5.29, 4.6, 1.3761, 'h', 76.99],
+  frontEdge: 2,
+  garageEdge: 2,
+  terraceLevel: 72.05,
+  openings: [
+    {edge: 2, u: .26, width: 2.8, bottom: 69.15, height: 2.4, kind: 'garage'},
+    {edge: 2, u: .22, width: .85, bottom: 72.8, height: 1.2, kind: 'shutter'},
+    {edge: 2, u: .75, width: .95, bottom: 72.05, height: 2.15, kind: 'door'},
+    {edge: 3, u: .25, width: .8, bottom: 72.9, height: 1.2, kind: 'shutter'},
+    {edge: 3, u: .84, width: .8, bottom: 72.9, height: 1.2, kind: 'window'},
+  ],
+  chimney: [-79.09, -1174.93, 77.33],
+  stonePanel: {edge: 2, u0: .55, u1: .96, bottom: 72.05, top: 75.19},
+};

@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="gl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ames 3D — San Tomé de Ames</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0b0d10; font-family: system-ui, "DejaVu Sans", sans-serif; color: #fff; }
+  canvas { display: block; }
+  body.voo canvas { cursor: grab; }
+  body.voo canvas:active { cursor: grabbing; }
+  body.street-selecting canvas { cursor: crosshair; }
+  body.street-camera canvas { cursor: grab; touch-action: none; }
+  body.street-camera canvas:active { cursor: grabbing; }
+  .hidden { display: none !important; }
+  #loading { position: fixed; inset: 0; display: grid; place-items: center; background: #0b0d10; z-index: 10; font-size: 18px; }
+  #loading b { display: block; font-size: 34px; letter-spacing: 2px; margin-bottom: 10px; color: #ffcf5a; }
+  #criticalError { position: fixed; inset: 0; z-index: 10000; display: grid; place-items: center; padding: 24px; box-sizing: border-box; background: #0b0d10; }
+  #criticalError > div { max-width: 32rem; }
+  #criticalError button { font: inherit; color: #fff; background: #1d222b; border: 1px solid #ffcf5a; border-radius: 6px; padding: 10px 16px; cursor: pointer; }
+  #criticalError button:focus-visible { outline: 3px solid #ffcf5a; outline-offset: 3px; }
+  #hud { position: fixed; right: 24px; bottom: 22px; text-align: right; text-shadow: 0 2px 6px #000; pointer-events: none; }
+  #speed { font-size: 54px; font-weight: 800; line-height: 1; }
+  #hud small { font-size: 14px; opacity: .8; }
+  #clockBox { position: fixed; right: 24px; top: 18px; text-align: right; text-shadow: 0 2px 6px #000; }
+  #clock { font-size: 34px; font-weight: 700; }
+  #dateTxt { font-size: 13px; opacity: .85; }
+  #fps { font-size: 11px; opacity: .5; }
+  #mapBox { position: fixed; left: 22px; bottom: 22px; }
+  #minimap { border-radius: 50%; box-shadow: 0 0 0 3px rgba(0,0,0,.6), 0 6px 20px rgba(0,0,0,.6); display: block; }
+  #photoMarkersOverlay { position: fixed; inset: 0; pointer-events: none; z-index: 3; }
+  #photoMarkersOverlay[hidden] { display: none; }
+  .photoScreenMarker { position: absolute; width: 24px; height: 24px; padding: 0; transform: translate(-50%, -50%); pointer-events: auto; border: 3px solid #ffcf5a; border-radius: 50%; background: #3a3018; cursor: pointer; }
+  .photoScreenMarker.reconstructed { border-color: #64e68b; }
+  .photoScreenMarker.reconstructed.partial { border-color: #39d7ff; }
+  .photoScreenMarker.selected { box-shadow: 0 0 0 3px white; }
+  .photoScreenMarker:focus-visible, #photoLayerToggle:focus-visible, #photoDialog button:focus-visible { outline: 3px solid #ffcf5a; outline-offset: 2px; }
+  #photoLegend { display: inline-flex; flex-wrap: wrap; gap: 8px; font-size: 11px; }
+  #photoLegend span::before { content: ''; display: inline-block; width: 8px; height: 8px; margin-right: 4px; border-radius: 50%; background: #ffcf5a; }
+  #photoLegend .envelope::before { background: #64e68b; }
+  #photoLegend .partial::before { background: #39d7ff; }
+  #photoDialog { position: fixed; z-index: 4; right: 16px; top: 170px; bottom: 16px; left: auto; width: min(460px, 45vw); max-height: calc(100vh - 186px); overflow: auto; margin: 0; padding: 16px; border: 1px solid #59616e; border-radius: 10px; background: #151920; color: #fff; box-sizing: border-box; }
+  @media (max-width: 700px) { #photoDialog { width: min(90vw, 420px); } }
+  #photoDialog header, #photoDialog nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  #photoDialog h2 { margin: 0 0 12px; font-size: 17px; }
+  #photoDialog img { display: block; max-width: 100%; max-height: 55vh; margin: auto; object-fit: contain; }
+  #photoDialog p { line-height: 1.4; }
+  #photoDialog button { font: inherit; color: #fff; background: #1d222b; border: 1px solid #59616e; border-radius: 6px; padding: 6px 10px; cursor: pointer; }
+  #photoError { color: #ffb6a8; }
+  #place { font-size: 20px; font-weight: 700; margin-top: 8px; text-shadow: 0 2px 6px #000; }
+  #street { font-size: 14px; opacity: .85; text-shadow: 0 2px 6px #000; }
+  #outerDemCredit, #valleyOrthoCredit, #skyPhotoCredit, #skyPhotoWarning { width: min(200px, calc(100vw - 140px)); margin-top: 5px; font-size: 10px; line-height: 1.3; text-shadow: 0 2px 6px #000; }
+  #outerDemCredit a, #valleyOrthoCredit a, #skyPhotoCredit a { color: #b9deff; }
+  #outerDemCredit a:focus-visible, #valleyOrthoCredit a:focus-visible, #skyPhotoCredit a:focus-visible { outline: 2px solid #ffcf5a; outline-offset: 2px; }
+  #timePanel { position: fixed; top: 18px; left: 50%; transform: translateX(-50%); background: rgba(10,12,16,.72); padding: 10px 14px; border-radius: 10px; display: flex; gap: 10px; align-items: center; font-size: 13px; backdrop-filter: blur(6px); flex-wrap: wrap; justify-content: center; width: max-content; max-width: calc(100vw - 36px); box-sizing: border-box; z-index: 5; }
+  #timePanel input, #timePanel select, #timePanel button { font: inherit; background: #1d222b; color: #fff; border: 1px solid #3a4150; border-radius: 6px; padding: 4px 6px; }
+  #timePanel button { cursor: pointer; }
+  #timePanel button:focus-visible, #moreSummary:focus-visible { outline: 3px solid #ffcf5a; outline-offset: 2px; }
+  #moreSummary { cursor: pointer; background: #1d222b; border: 1px solid #3a4150; border-radius: 6px; padding: 4px 6px; }
+  #moreActions { position: absolute; top: calc(100% + 6px); right: 0; display: flex; flex-direction: column; gap: 6px; padding: 8px; background: #151920; border: 1px solid #3a4150; border-radius: 8px; max-width: calc(100vw - 36px); max-height: 30vh; overflow: auto; box-sizing: border-box; }
+  #moreActions button { text-align: left; }
+  #edgeBenchmarkHelp { width: min(320px, calc(100vw - 54px)); line-height: 1.4; }
+  #edgeBenchmarkHelp summary { cursor: pointer; }
+  #edgeBenchmarkHelp p { margin: 6px 0; }
+  #edgeBenchmarkHelp a { color: #8ecbff; }
+  #edgeBenchmarkHelp :focus-visible { outline: 3px solid #ffcf5a; outline-offset: 2px; }
+  #civilTimePanel { position: fixed; z-index: 6; top: 78px; right: 18px; width: min(390px, calc(100vw - 36px)); max-height: calc(100vh - 96px); overflow: auto; box-sizing: border-box; padding: 16px; border: 1px solid #536070; border-radius: 12px; background: #151920; box-shadow: 0 8px 30px #0009; font-size: 13px; }
+  #civilTimePanel h2 { margin: 0 32px 10px 0; font-size: 17px; }
+  #civilTimePanel label { display: block; margin-top: 10px; }
+  #civilTimePanel input, #civilTimePanel select, #civilTimePanel button { font: inherit; color: #fff; background: #1d222b; border: 1px solid #536070; border-radius: 6px; padding: 7px; }
+  #civilTimePanel input, #civilTimePanel select { box-sizing: border-box; width: 100%; margin-top: 4px; }
+  #civilTimePanel #constellationsToggle { width: auto; margin: 0 6px 0 0; padding: 0; }
+  #civilTimePanel button { cursor: pointer; margin-top: 10px; }
+  #civilTimePanel .quickTimeHeading { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  #civilTimePanel .quickTimeHeading output { font-variant-numeric: tabular-nums; font-weight: 700; }
+  #civilTimePanel .quickTimePresets { display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 6px; }
+  #civilTimePanel .quickTimePresets button { margin-top: 4px; }
+  #civilTimePanel a { color: #8ecbff; }
+  #civilTimePanel :focus-visible { outline: 3px solid #ffcf5a; outline-offset: 2px; }
+  #civilTimeClose { position: absolute; top: 4px; right: 10px; }
+  #civilTimeFeedback { min-height: 1.5em; color: #ffdf86; }
+  #viewInfoPanel { position: fixed; left: 22px; top: 78px; background: rgba(10,12,16,.9); padding: 12px 16px; border-radius: 10px; font-size: 13px; line-height: 1.5; max-width: 330px; box-sizing: border-box; z-index: 4; }
+  #viewInfoPanel h2 { font-size: 16px; margin: 0 34px 8px 0; }
+  #viewInfoPanel dl { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 5px 8px; margin: 0; }
+  #viewInfoPanel dt { opacity: .72; }
+  #viewInfoPanel dd { margin: 0; overflow-wrap: anywhere; }
+  #viewInfoPanel a { color: #8ecbff; }
+  #viewInfoPanel .x { position: absolute; right: 7px; top: 5px; background: none; border: 0; color: #fff; cursor: pointer; font-size: 20px; }
+  #viewInfoPanel button:focus-visible, #viewInfoPanel a:focus-visible { outline: 3px solid #ffcf5a; outline-offset: 2px; }
+  #viewInfoBtn.on, #streetBtn.on { background: #37533b; border-color: #8fc78c; }
+  #hourIn { width: 220px; }
+  #help { position: fixed; left: 22px; top: 78px; background: rgba(10,12,16,.72); padding: 12px 16px; border-radius: 10px; font-size: 13px; line-height: 1.6; max-width: 330px; }
+  #help kbd { background: #2a303b; border-radius: 4px; padding: 0 5px; font-family: inherit; }
+  #help .cred { font-size: 11px; opacity: .65; margin-top: 8px; line-height: 1.4; }
+  #toast { position: fixed; left: 50%; bottom: 40px; transform: translateX(-50%); background: rgba(0,0,0,.7); padding: 8px 14px; border-radius: 8px; opacity: 0; transition: opacity .3s; pointer-events: none; }
+  #timePanel button.on { background: #6b5510; border-color: #ffcf5a; }
+  #searchBox { position: relative; }
+  #searchBox:focus-within { z-index: 2; }
+  #search { width: 230px; }
+  #searchRes { position: absolute; top: calc(100% + 6px); right: 0; width: 320px; max-width: calc(100vw - 36px); max-height: min(360px, 40vh); overflow: auto; background: rgba(14,17,22,.95); border: 1px solid #3a4150; border-radius: 8px; box-sizing: border-box; }
+  #searchRes div { padding: 6px 10px; cursor: pointer; display: flex; justify-content: space-between; gap: 10px; }
+  #searchRes div:hover { background: #2a303b; }
+  #searchRes small { opacity: .65; white-space: nowrap; }
+  #searchRes .none { cursor: default; opacity: .7; }
+  #cadPanel { position: fixed; right: 24px; top: 44px; width: 320px; background: rgba(10,12,16,.82); padding: 12px 16px; border-radius: 10px; font-size: 13px; line-height: 1.6; backdrop-filter: blur(6px); border-left: 3px solid #ffcf5a; }
+  #cadPanel .ref { font-size: 17px; font-weight: 700; letter-spacing: .5px; color: #ffcf5a; }
+  #cadPanel ul { margin: 4px 0 6px; padding-left: 18px; }
+  #cadPanel a { color: #8ecbff; }
+  #cadPanel button { background: none; border: 0; color: #fff; cursor: pointer; font-size: 14px; opacity: .75; }
+  #cadPanel .x { position: absolute; right: 8px; top: 4px; font-size: 20px; }
+  @media (min-width: 601px) and (max-width: 1600px) {
+    #help { top: 110px; max-height: max(0px, calc(100vh - 440px)); bottom: 290px; overflow: auto; }
+    #viewInfoPanel { top: 110px; max-height: max(0px, calc(100vh - 440px)); bottom: 290px; overflow: auto; }
+  }
+  @media (min-width: 601px) and (max-width: 900px) {
+    #help { top: 150px; max-height: max(0px, calc(100vh - 480px)); bottom: 268px; }
+    #viewInfoPanel { top: 150px; max-height: max(0px, calc(100vh - 480px)); bottom: 268px; }
+  }
+  @media (max-width: 600px) {
+    #timePanel { width: calc(100vw - 36px); }
+    #searchBox { flex: 1 1 100%; min-width: 0; }
+    #search { width: 100%; box-sizing: border-box; }
+    #searchRes { left: 0; right: auto; width: 100%; }
+    #help { top: 320px; right: 18px; bottom: 254px; left: 18px; max-width: none; max-height: none; box-sizing: border-box; overflow: auto; }
+    #viewInfoPanel { top: 320px; right: 18px; bottom: 254px; left: 18px; max-width: none; max-height: none; overflow: auto; }
+  }
+  @media (max-width: 1600px) {
+    body.outer-dem-active #help, body.outer-dem-active #viewInfoPanel { bottom: 320px; }
+    body.valley-ortho-active #help, body.valley-ortho-active #viewInfoPanel { bottom: 320px; }
+    body.outer-dem-active.valley-ortho-active #help, body.outer-dem-active.valley-ortho-active #viewInfoPanel { bottom: 350px; }
+  }
+  #cadLabels { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+  .cadL { position: absolute; left: 0; top: 0; font-size: 11px; font-weight: 600; color: #ffe9a8; text-shadow: 0 0 3px #000, 0 1px 2px #000; white-space: nowrap; }
+  .cadL.sel { color: #fff; font-size: 13px; }
+  #viewBox { display: inline-flex; align-items: center; gap: 6px; }
+  #viewBox label { font-size: 12px; opacity: .85; }
+  #viewSel { font: inherit; background: #1d222b; color: #fff; border: 1px solid #3a4150; border-radius: 6px; padding: 4px 6px; max-width: 180px; }
+  #viewSel:focus-visible { outline: 3px solid #ffcf5a; outline-offset: 2px; }
+  @media (max-width: 600px) {
+    #viewBox { flex: 1 1 100%; justify-content: space-between; }
+    #viewSel { max-width: none; flex: 1; min-width: 0; }
+  }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "./vendor/three/build/three.module.js",
+  "three/addons/": "./vendor/three/examples/jsm/",
+  "polygon-clipping": "./node_modules/polygon-clipping/dist/polygon-clipping.esm.js",
+  "poly2tri": "./node_modules/poly2tri/dist/poly2tri.js",
+  "robust-predicates": "./node_modules/robust-predicates/index.js",
+  "splaytree": "./node_modules/splaytree/dist/splaytree.js"
+} }
+</script>
+</head>
+<body>
+<div id="loading"><div style="text-align:center"><b>AMES 3D</b><span id="loadMsg">Cargando...</span></div></div>
+<div id="criticalError" class="hidden" role="alertdialog" aria-modal="true" aria-labelledby="criticalTitle" aria-describedby="criticalMessage">
+  <div>
+    <h1 id="criticalTitle">Non se pode continuar</h1>
+    <p id="criticalMessage">Produciuse un erro gráfico ou de inicialización. O visor detívose. Podes recargar a páxina para volver comezar.</p>
+    <button id="criticalReload" type="button">Recargar páxina</button>
+  </div>
+</div>
+
+<div id="cadLabels" class="hidden"></div>
+<div id="clockBox"><div id="fps"></div></div>
+
+<div id="timePanel">
+  <button id="navBtn">Conducir (M)</button>
+  <button id="streetBtn" type="button" aria-pressed="false" title="Sitúa a cámara a 1,65 m sobre terreo ou vía; non permite tellados">Situar cámara</button>
+  <button id="returnFlightBtn" class="hidden" type="button">Volver ao voo</button>
+  <button id="cadBtn" title="Capa de parcelas do Catastro (P). Clic nunha parcela para ver a súa ficha">Parcelas (P)</button>
+  <div id="viewBox"><label for="viewSel">Aldeas</label><select id="viewSel" aria-label="Aldeas do mapa" title="Aldeas dispoñibles no mapa"><option value="">Escoller aldea…</option></select></div>
+  <label id="photoLayerControl"><input id="photoLayerToggle" type="checkbox" aria-controls="photoMarkersOverlay"> Fotos</label>
+  <span id="photoLegend" title="Envolvente reconstruída con partes estimadas; non todas as caras son visibles ou están verificadas.">
+    <span class="envelope">Envolvente</span><span class="partial">Parcial</span><span>Sen reconstruír</span>
+  </span>
+  <div id="searchBox"><input id="search" type="search" placeholder="Buscar: 65/12, referencia, lugar, rúa" autocomplete="off" spellcheck="false"><div id="searchRes" class="hidden"></div></div>
+  <button id="helpBtn" title="Mostrar/ocultar as instrucións (H)">Axuda (H)</button>
+  <button id="civilTimeBtn" type="button" aria-controls="civilTimePanel" aria-expanded="false">Data e hora solar</button>
+  <details id="moreMenu">
+    <summary id="moreSummary">Máis</summary>
+    <div id="moreActions">
+      <button id="qualBtn" title="Cambia a calidade e recarga (Q)">Calidade: alta</button>
+      <button id="exportBtn" title="Descarga un .glb coa zona arredor do punto de vista">Exportar glTF</button>
+      <button id="viewInfoBtn" type="button" aria-controls="viewInfoPanel" aria-expanded="false">Sobre esta vista</button>
+      <button id="benchmarkStart" type="button" aria-describedby="benchmarkStatus">Proba de rendemento (72 s)</button>
+      <div id="benchmarkTools" hidden aria-describedby="benchmarkStatus">
+        <button id="benchmarkCancel" type="button" hidden disabled>Cancelar</button>
+        <button id="benchmarkSave" type="button" hidden disabled>Gardar</button>
+      </div>
+      <div id="benchmarkStatus" role="status" aria-live="polite"></div>
+      <details id="edgeBenchmarkHelp">
+        <summary>Probar en Microsoft Edge</summary>
+        <p>Abrir estas ligazóns en Edge, non no navegador integrado de VS Code:</p>
+        <p><a href="index.html?gpu=igpu&amp;q=high&amp;stars=preview&amp;north=1&amp;benchmark=edge&amp;view=hamlet-pedrouzos">Aldeas (72 s)</a> · <a href="index.html?gpu=igpu&amp;q=high&amp;stars=preview&amp;north=1&amp;benchmark=edge-north&amp;view=north-strip">Norte (24 s)</a>. Son probas separadas, non directamente comparables.</p>
+        <p>Se é noite, selecciona 01:00 en Data e hora solar antes de iniciar. Agarda a carga e uns 20 s de estabilización. Mantén a xanela visible e maximizada co mesmo perfil de enerxía.</p>
+        <p>Despois escolle Máis → Proba de rendemento → Gardar ao rematar.</p>
+      </details>
+    </div>
+  </details>
+</div>
+
+<aside id="civilTimePanel" class="hidden" role="region" aria-labelledby="civilTimeHeading">
+  <button id="civilTimeClose" type="button" aria-label="Pechar selector horario">×</button>
+  <h2 id="civilTimeHeading">Data e hora solar</h2>
+  <p id="lunarStatus" role="status">Lúa: posición e fase aproximadas; sen simulación de eclipses.</p>
+  <div id="constellationsControl" class="hidden">
+    <label for="constellationsToggle"><input id="constellationsToggle" type="checkbox" disabled aria-describedby="constellationsStatus">Constelacións e nomes</label>
+    <span id="constellationsStatus" role="status"></span>
+    <p>Datos d3-celestial: <a href="data/stars/README.md">procedencia</a> e <a href="data/stars/d3-celestial-LICENSE.txt">licenza</a>.</p>
+  </div>
+  <p>Hora civil Europe/Madrid (2026–2030). O Sol é unha aproximación, non unha medida de amencer ou asollamento.</p>
+  <form id="civilTimeForm" novalidate>
+    <label for="civilDate">Data</label><input id="civilDate" type="date" min="2026-01-01" max="2030-12-31" required>
+    <label for="civilHour">Hora</label><input id="civilHour" type="time" step="60" required>
+    <div class="quickTimeHeading"><label for="civilQuickHour">Hora rápida</label><output id="civilQuickOutput" for="civilQuickHour"></output></div>
+    <input id="civilQuickHour" type="range" min="0" max="1439" step="1" aria-describedby="civilQuickHint">
+    <p id="civilQuickHint">A hora aplícase automaticamente. Tamén podes introducir o minuto exacto arriba.</p>
+    <div class="quickTimePresets" role="group" aria-label="Minuto a minuto">
+      <button id="civilBackTen" type="button" aria-label="Retroceder dez minutos">−10 min</button>
+      <button id="civilBackMinute" type="button" aria-label="Retroceder un minuto">−1 min</button>
+      <button id="civilForwardMinute" type="button" aria-label="Avanzar un minuto">+1 min</button>
+      <button id="civilForwardTen" type="button" aria-label="Avanzar dez minutos">+10 min</button>
+    </div>
+    <div class="quickTimePresets" role="group" aria-label="Horas rápidas">
+      <button id="civilPresetNight" type="button">Noite · 00:00</button>
+      <button id="civilPresetMorning" type="button">Mañá · 06:00</button>
+      <button id="civilPresetNoon" type="button">Mediodía · 12:00</button>
+      <button id="civilPresetAfternoon" type="button">Tarde · 18:00</button>
+    </div>
+    <div id="civilOccurrenceBox" class="hidden">
+      <label for="civilOccurrence">Hora repetida: escolle unha ocorrencia</label>
+      <select id="civilOccurrence"><option value="">Escolle unha opción…</option><option value="earlier">Primeira (UTC+02)</option><option value="later">Segunda (UTC+01)</option></select>
+    </div>
+    <button type="submit">Aplicar</button>
+  </form>
+  <p id="civilTimeApplied"></p>
+  <p id="civilTimeFeedback" role="status" aria-live="polite"></p>
+  <p id="starStatus">A noite é unha aproximación solar sen estrelas.</p>
+  <div id="pollutionControl" class="hidden">
+    <label for="pollutionIntensity">Contaminación lumínica</label>
+    <input id="pollutionIntensity" type="range" min="0" max="100" step="1" value="0" aria-describedby="pollutionDescription pollutionOutput">
+    <output id="pollutionOutput" for="pollutionIntensity">0% (desactivado)</output>
+    <p id="pollutionDescription">Resplandor artificial aproximado, non medición.</p>
+  </div>
+  <p id="starPreviewCredit" class="hidden">Datos adaptados de <a href="https://github.com/astronexus/HYG-Database">HYG Database 4.1, David Nash / HYG</a>, baixo <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. <a href="data/stars/README.md">Procedencia e licenza</a>.</p>
+  <p>Fotografía ESO adaptada: reducida a 2048×1024 e desenfocada 2 px; exposición artística e rexistro visual non calibrado, non fotometría.</p>
+  <p>Luz indirecta e reflexos actualízanse ao cambiar a hora; estación e fotos fixas. A sombra é local e só do terreo.</p>
+</aside>
+
+<div id="help">
+  <b>Voo (rato)</b><br>
+  Arrastrar: mover · Roda: achegar/afastar<br>
+  Botón dereito ou <kbd>Maiús</kbd>+arrastrar: rotar e inclinar<br>
+  Dobre clic: voar ata ese punto · <kbd>W A S D</kbd>: desprazarse<br>
+  <b>Cámara a pé</b><br>
+  Situar cámara: clic en terreo ou vía · arrastrar: mirar sen desprazarse · <kbd>Esc</kbd>: cancelar<br>
+  <kbd>M</kbd> cambiar a coche / voo<br>
+  Correccións locais activadas · vexetación estática<br>
+  Luz indirecta e reflexos actualízanse ao cambiar a hora<br>
+  <b>Coche</b><br>
+  <kbd>W A S D</kbd> / frechas: conducir · <kbd>Espazo</kbd>: freo de man<br>
+  <kbd>C</kbd> cámara · <kbd>R</kbd> volver ao inicio<br>
+  <b>Xeral</b><br>
+  <kbd>T</kbd> panel · <kbd>L</kbd> nomes dos lugares · <kbd>P</kbd> parcelas<br>
+  <kbd>Q</kbd> calidade (agora: <span id="qualTxt"></span>) · <kbd>H</kbd> ocultar axuda
+  <div class="cred">Datos: Catastro (DG Catastro), OpenStreetMap (ODbL), PNOA © IGN, LiDAR CNIG (CC BY 4.0), usos SIGPAC (FEGA).
+    Texturas ambientCG (CC0). Motor three.js (MIT). Especies de árbores, farolas, tendido eléctrico e cultivos non declarados estimados.</div>
+</div>
+
+<aside id="viewInfoPanel" class="hidden" role="region" aria-labelledby="viewInfoHeading" aria-live="polite">
+  <button id="viewInfoClose" class="x" type="button" aria-label="Pechar información da vista">×</button>
+  <h2 id="viewInfoHeading">Sobre esta vista</h2>
+  <dl>
+    <dt>Fonte</dt><dd id="viewInfoSource"></dd>
+    <dt>Referencia</dt><dd id="viewInfoId"></dd>
+    <dt>Base</dt><dd id="viewInfoKnown"></dd>
+    <dt>Límite</dt><dd id="viewInfoLimit"></dd>
+    <dt>Data</dt><dd id="viewInfoDate"></dd>
+  </dl>
+</aside>
+
+<div id="photoMarkersOverlay" aria-label="Fotografías do mapa" hidden></div>
+<div id="mapBox"><canvas id="minimap" width="200" height="200"></canvas><div id="place"></div><div id="street"></div><div id="outerDemCredit" class="hidden">Relevo exterior: <a href="https://servicios.idee.es/wcs-inspire/mdt">IGN/PNOA</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · prototipo</div><div id="valleyOrthoCredit" class="hidden" title="Os demais datos son doutras épocas. Ortofoto 2010: 1,2 m/píxel; ortofotos habituais: 0,31 m/píxel.">Ortofoto <a href="https://www.ign.es/wms/pnoa-historico">IGN/PNOA 2010</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></div><div id="skyPhotoCredit" class="hidden">Ceo: <a href="https://www.eso.org/public/images/eso0932a/">ESO/S. Brunier</a> (adaptado) · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></div><div id="skyPhotoWarning" class="hidden" role="status"></div></div>
+<dialog id="photoDialog" aria-labelledby="photoTitle" aria-describedby="photoCaption">
+  <header><h2 id="photoTitle"></h2><button id="photoCloseBtn" type="button">Pechar</button></header>
+  <img id="photoImage" alt="">
+  <p id="photoCaption"></p>
+  <p id="photoError" class="hidden" role="alert">Non se puido cargar esta fotografía local.</p>
+  <nav><button id="photoPrevBtn" class="hidden" type="button">Foto anterior</button><span id="photoPosition"></span><button id="photoNextBtn" class="hidden" type="button">Foto seguinte</button></nav>
+</dialog>
+<div id="hud"><div id="speed">0</div><small>km/h</small></div>
+<div id="toast"></div>
+<div id="cadPanel" class="hidden"></div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

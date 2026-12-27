@@ -1,0 +1,9 @@
+{
+  "scripts": {
+    "prepare:roads": "node tools/prepare-roads.mjs"
+  },
+  "dependencies": {
+    "poly2tri": "1.5.0",
+    "polygon-clipping": "0.15.7"
+  }
+}

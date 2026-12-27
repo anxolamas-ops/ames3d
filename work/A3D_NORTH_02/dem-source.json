@@ -1,0 +1,17 @@
+{
+  "width": 513,
+  "height": 250,
+  "step_m": 5,
+  "x_min_m": -1280.0,
+  "x_max_m": 1280.0,
+  "z_min_m": -3045.0,
+  "z_max_m": -1800.0,
+  "format": "float32 little-endian row-major north to south",
+  "elevation": "absolute metres; hmin not subtracted",
+  "source": "IGN MDT5 WCS, resampled to local 5m grid, not new LiDAR",
+  "attribution": "IGN/CNIG MDT5, CC BY 4.0 scne.es",
+  "heightMin": 119.0174560546875,
+  "heightMax": 382.4227294921875,
+  "bytes": 513000,
+  "sha256": "355121db757afb7de53c3e7b39af0f60b16c0e65592a6036f7c3a0c55d90e23a"
+}

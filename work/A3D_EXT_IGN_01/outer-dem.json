@@ -1,0 +1,41 @@
+{
+  "width": 453,
+  "height": 486,
+  "step_m": 32,
+  "x_min_m": -7246.0,
+  "z_min_m": -7774.0,
+  "x_max_m": 7218.0,
+  "z_max_m": 7746.0,
+  "center_lat_lon": [
+    42.900476209000004,
+    -8.648345199649999
+  ],
+  "world_hmin_m": 43.08,
+  "unit": "A3D-EXT-GRID-01",
+  "crs": "EPSG:4326",
+  "transform": [
+    0.0003924163303989743,
+    0.0,
+    -8.737399180629916,
+    0.0,
+    -0.0002894879681563235,
+    42.97094843624806,
+    0.0,
+    0.0,
+    1.0
+  ],
+  "mapping": "lat=LATC-z/110540; lon=LONC+x/(111320*cos(LATC))",
+  "layout": "row-major, x west-to-east, z north-to-south",
+  "format": "float32 little-endian",
+  "elevation": "absolute metres; world hmin has not been subtracted",
+  "resampling": "bilinear",
+  "source": "IGN WCS Elevacion4258_25, PNOA LiDAR MDT25",
+  "source_sha256": "2e90c91bf9d73283842af7d6bd52136b2878e14eee9c736f320f047d43efce17",
+  "source_url": "https://servicios.idee.es/wcs-inspire/mdt?SERVICE=WCS&VERSION=2.0.1&REQUEST=GetCoverage&COVERAGEID=Elevacion4258_25&SUBSET=Lat%2842.829859237768%2C42.971093180232%29&SUBSET=Long%28-8.737595388795%2C-8.559095010505%29&FORMAT=image%2Ftiff",
+  "attribution": "CC BY 4.0 scne.es, as declared by the service",
+  "warning": "Prototype only; vertical datum unconfirmed. IGN PNOA LiDAR MDT25 is bare-earth terrain, not Copernicus DSM; exact vertical datum unconfirmed. CC BY 4.0 scne.es is the service declaration, not a certification of redistribution rights. Provisional thresholds do not certify safe integration, datum compatibility, gradients or panorama realism.",
+  "size_bytes": 880632,
+  "sha256": "02fa9fd83ec713ecf6f152cef6a9d181a6d48c344f06856381fac7a9d6c48868",
+  "height_min_m": 22.535411834716797,
+  "height_max_m": 527.5060424804688
+}

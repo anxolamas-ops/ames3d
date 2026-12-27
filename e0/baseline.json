@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "status": "visible-baseline-recorded",
+  "capturedAt": "2026-10-20T07:08:52.313Z",
+  "visibilityState": "visible",
+  "validPerformanceSample": true,
+  "scope": "Valid visible rendering sample for the integrated-browser environment only; not physical-device certification.",
+  "reason": "Two complete passes of the 13-view manifest route completed with zero hidden frames and zero GPU-disjoint results. Per-view percentiles are recorded in visible-route-20261020.md.",
+  "profile": "high",
+  "gpuDetection": "Intel UHD reported by ANGLE / WebGL2",
+  "browserContext": {
+    "viewportCssPx": [1024, 768],
+    "devicePixelRatio": 1.00000003,
+    "rendererPixelRatio": 1.5,
+    "drawingBufferPx": [1536, 1152],
+    "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x00004626) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "webgl2": true,
+    "timerQueryExtension": true,
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Code/1.129.1 Chrome/148.0.7778.280 Electron/42.6.0 Safari/537.36",
+    "note": "The integrated browser reports Windows/Electron while the workspace host is Linux. The renderer string is browser-reported; it does not confirm the physical target GPU. DPR≈1.0 differs from renderer pixel ratio 1.5."
+  },
+  "runtimeValidation": {
+    "cacheDisabledReloadAfterHookFix": {
+      "passed": true,
+      "pageErrors": 0,
+      "manifestLoaded": true,
+      "viewSet": "junction-x",
+      "webglContextLost": false,
+      "visibilityState": "hidden",
+      "note": "The viewer rendered after the missing frame-hook fix; renderer counters observed during this check are diagnostic only, not benchmark data."
+    },
+    "hiddenTabGuard": {
+      "label": "e0-hidden-guard-test",
+      "startedAt": "2026-10-20T00:29:46.808Z",
+      "status": "no-visible-samples",
+      "visibilityAtStart": "hidden",
+      "visibilityAtEnd": "hidden",
+      "visibleFrames": 0,
+      "hiddenFrames": 6,
+      "sampleCount": 0,
+      "gpuTimerExtensionAvailable": true
+    },
+    "visibleBaseline": {
+      "artifact": "visible-route-20261020.md",
+      "passes": 2,
+      "viewsPerPass": 13,
+      "samples": 3564,
+      "hiddenFrames": 0,
+      "gpuDisjointResults": 0,
+      "allCapturesOk": true,
+      "screenshotsArchived": false
+    }
+  },
+  "metrics": {
+    "artifact": "visible-route-20261020.md",
+    "percentiles": "p50/p95/p99 per camera and pass",
+    "aggregateAcrossViews": null,
+    "note": "Do not combine different camera views into a single percentile; resource counts are not GPU memory bytes."
+  },
+  "physicalValidation": {
+    "intelUhd": "visible browser sample captured; physical Intel UHD target not confirmed",
+    "i7-4790-rtx-2080-super": "pending",
+    "samsung-s23-ultra": "pending"
+  }
+}

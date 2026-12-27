@@ -1,0 +1,73 @@
+{
+  "id": "A3D-VAL-SCRUB-PILOT-02",
+  "activated_in_viewer": false,
+  "bounds_world_xz_m": [
+    1024.0,
+    -896.0,
+    1088.0,
+    -832.0
+  ],
+  "ground_margin_m": 10.0,
+  "crs": "LAZ EPSG:25829; inverse EPSG:4326 always_xy; local x=(lon-LONC)*111320*cos(LATC), z=-(lat-LATC)*110540",
+  "recipe": {
+    "laz_tiles": [
+      "lidar/529-4751.laz"
+    ],
+    "vegetation_class": 4,
+    "ground_class": 2,
+    "ground_neighbors": 3,
+    "neighbor_max_distance_m": 3,
+    "ground_estimator": "median",
+    "cell_size_m": 4,
+    "cell_anchor": [
+      0,
+      0
+    ],
+    "cell_position": "median x,z",
+    "minimum_returns": 10,
+    "height_median_range_m": [
+      1.4,
+      3
+    ],
+    "height_p90_max_m": 3.5,
+    "rgb": "median LAS RGB / 256 clipped to [0,255]",
+    "dem": "LOD0 world.heightAt triangles + hmin",
+    "dem_max_discrepancy_m": 0.5,
+    "building_buffer_m": 2,
+    "road_water_buffer": "width/2 + 1m",
+    "bush_min_clearance_exclusive_m": 2.5,
+    "tree_crown_min_clearance_exclusive_m": 1,
+    "tree_radius": "max(1.2,r); type 2 also max(0.11*max(3,h))",
+    "landuse": "SIGPAC RGBA PNG: alpha > 0 and red class 5 (mato) or 7 (forestal); outside world rejected",
+    "landuse_sampling": "floor((x/W+0.5)*NX), floor((z/H+0.5)*NZ), north row first; before spacing",
+    "candidate_min_spacing_m": 3,
+    "selection_order": "returns descending, x ascending, z ascending"
+  },
+  "counts": {
+    "ground": 12881,
+    "vegetation": 20491,
+    "supported": 20491,
+    "qualified_cells": 247,
+    "landuse_eligible_cells": 247,
+    "candidates": 114
+  },
+  "limitations": [
+    "Approximate low vegetation masses only, not species, trunks or exact positions.",
+    "No date is certified; PNOA 2010 degraded orthophoto cannot confirm individuals.",
+    "SIGPAC is a conservative filter and does not certify actual or current ground cover.",
+    "No guarantee against gaps or uncatalogued collisions; pilot is not activated.",
+    "lidar_prep.py uses a similar local frame with a degree-2 polynomial, so coordinates may differ."
+  ],
+  "sha256": {
+    "lidar/529-4751.laz": "25383f43f3932cc8f2853756641412d450de426597a8baac21eadba24a323450",
+    "world/meta.json": "a95f47a7463e156fd7ca9bebdac8344920585ca8c4878e2203f83183b14da33f",
+    "world/dem.bin": "93744b2976a8bb750076634aa7b9cd269b97ebdea1d6eb00b35cdcbb6e65e7ba",
+    "world/trees.bin": "fadaa19c7422a4ac53b3cc901bf44978b06e6d192389ee1f37c9492aee1419b2",
+    "world/bushes.bin": "31c9c91fb3070f0bedebbf915f41a96e4c3198c2939aeea5768a48b350888f02",
+    "world/props.json": "6bf011a0c8126fb442eb5536bc773e6e671208f7cdde9cb3a98bb84dcbbbf73b",
+    "world/buildings.json": "6423fa63e6f29476ff23ee0c3d490f3655c43f4b4c85b2d1421009c8d970b248",
+    "world/landuse.png": "56ac12f846501b241fd008741e08879751b5191bf1f7990659502c335c64faa0",
+    "tools/a3d-val-scrub-pilot.py": "985f9ce2b5e161637336275aa6b68aff7c3618b7659c3e0edcd17bbe63e50a9e",
+    "candidates.json": "39100696ff52f405a43739500dc7d93e8c1fd165c6da1ec6cea036d5adc40e0c"
+  }
+}

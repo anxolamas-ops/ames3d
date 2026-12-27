@@ -1,0 +1,1006 @@
+{
+  "schemaVersion": 1,
+  "siteEnabled": false,
+  "inputs": {
+    "world/meta.json": "a95f47a7463e156fd7ca9bebdac8344920585ca8c4878e2203f83183b14da33f",
+    "world/props.json": "6bf011a0c8126fb442eb5536bc773e6e671208f7cdde9cb3a98bb84dcbbbf73b",
+    "world/dem.bin": "93744b2976a8bb750076634aa7b9cd269b97ebdea1d6eb00b35cdcbb6e65e7ba",
+    "site-corrections.json": "025541b58059779406411f80837bf364ed207d69c2bb1122d34b1e2dd74ee63b",
+    "js/road-topology.mjs": "2f443cffc9f6b6c4962f8a6c63a0612eb1d2d32d3c1bf5b89cab11c3dd5c6ef7",
+    "js/road-geometry.mjs": "c5ab4c2a2db0ef9c8aaed605839fc43c38cd09020e68190ed65a84df7bc2e92c",
+    "js/road-clearance.mjs": "36389c6f9c9462e13e847b94371ca7e9c35e5c49b0a4c2db819d468ac340a87a",
+    "js/site-corrections.mjs": "626447e2811234311afa1ff30d07b3c2ca449037966f1f36afb7e90e293d73eb",
+    "js/road-cache.mjs": "e1f1ae3fdf5b51b7e7f5f96c61ee063b9dad543807006cda080d4936a4e5693e",
+    "tools/prepare-roads.mjs": "7958e2c9ceee32c86eb830420e529a7947ea806c573eb2ab80c8abc995b08264",
+    "vendor/three/build/three.module.js": "76dea8151bc9352aef3528b4262e249b2604f62543828328db978d060d61a495",
+    "node_modules/polygon-clipping/dist/polygon-clipping.esm.js": "766d182d2908c03d19608f90837e870a99df42c313c537363d2a0adb0f44baaa",
+    "node_modules/poly2tri/dist/poly2tri.js": "ef30ed64463f934b43b75250e424000bef104e4c3e95f88254234b68b86e28c4",
+    "node_modules/robust-predicates/index.js": "1e26fb2e616a0fa84dadb3a15633d9743671884d82f1abb124e20292fd0ab86d",
+    "node_modules/robust-predicates/esm/orient2d.js": "ba1af2b1ea71924fa2e0a3e50b8972d3a83ab9a9f406dd73e851c9763a8eb741",
+    "node_modules/robust-predicates/esm/util.js": "7b6ed8737cbee96fb413a312e6aaadd84ce9e9594847949f7b4bc8b3dac2cd14"
+  },
+  "file": "world/roads-off.bin",
+  "sha256": "57ef2f410854741e099e847f319d79d74c929a2b9c9db6f239a2e4b4a7ac8325",
+  "batches": {
+    "paved": {
+      "positionOrigin": [
+        0,
+        0,
+        0
+      ],
+      "renderPositions": {
+        "offset": 0,
+        "length": 3403245
+      },
+      "aRd": {
+        "offset": 13612980,
+        "length": 4537660
+      },
+      "indices": {
+        "offset": 31763620,
+        "length": 6406011
+      }
+    },
+    "dirt": {
+      "positionOrigin": [
+        0,
+        0,
+        0
+      ],
+      "renderPositions": {
+        "offset": 57387664,
+        "length": 2102529
+      },
+      "aRd": {
+        "offset": 65797780,
+        "length": 2803372
+      },
+      "indices": {
+        "offset": 77011268,
+        "length": 3824007
+      }
+    },
+    "water": {
+      "positionOrigin": [
+        -63.392588811129,
+        0,
+        16.03696309173641
+      ],
+      "renderPositions": {
+        "offset": 92307296,
+        "length": 10230
+      },
+      "aRd": {
+        "offset": 92348216,
+        "length": 13640
+      },
+      "indices": {
+        "offset": 92402776,
+        "length": 16758
+      }
+    }
+  },
+  "surfaceCorrections": {
+    "concreteRoadIds": [],
+    "verticesChanged": {
+      "concrete": 0
+    }
+  },
+  "stats": {
+    "sharedNodes": 4885,
+    "mixedLevelNodes": 19,
+    "patches": 162,
+    "rejectedOverlaps": 14,
+    "rejectedSeams": 35,
+    "rejectedMeshes": 14,
+    "rejectedSeamExamples": [
+      {
+        "nodeId": "9301317872",
+        "reason": "junction-cut-section-not-on-patch-boundary",
+        "roadIds": [
+          1008205290,
+          1451156792
+        ],
+        "cuts": [
+          {
+            "roadId": 1008205290,
+            "roadIndex": 254,
+            "pathIndex": 0,
+            "side": 1,
+            "cutDistance": 10.125,
+            "cutDistanceLimit": 10.125,
+            "boundaryGaps": [
+              {
+                "sectionSegmentIndex": 1,
+                "points": [
+                  [
+                    -209.15581499082452,
+                    1172.9668608742654
+                  ],
+                  [
+                    -206.18370330271645,
+                    1174.2817951362767
+                  ]
+                ],
+                "coveredUntil": 0.22020292526310228,
+                "uncovered": [
+                  [
+                    -208.50134730289446,
+                    1173.256413245289
+                  ],
+                  [
+                    -206.18370330271645,
+                    1174.2817951362767
+                  ]
+                ],
+                "nearestBoundaryEdge": {
+                  "distance": 0,
+                  "edgeIndex": 4,
+                  "points": [
+                    [
+                      -209.88741171405118,
+                      1172.643184748232
+                    ],
+                    [
+                      -209.15581499082452,
+                      1172.9668608742654
+                    ]
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "roadId": 1451156792,
+            "roadIndex": 321,
+            "pathIndex": 9,
+            "side": -1,
+            "cutDistance": 10.125,
+            "cutDistanceLimit": 10.125,
+            "boundaryGaps": [
+              {
+                "sectionSegmentIndex": 2,
+                "points": [
+                  [
+                    -211.07614088738237,
+                    1173.7460979147315
+                  ],
+                  [
+                    -207.88336922869593,
+                    1173.1388836728954
+                  ]
+                ],
+                "coveredUntil": 0.23965239702360447,
+                "uncovered": [
+                  [
+                    -210.31098550622914,
+                    1173.6005775661686
+                  ],
+                  [
+                    -207.88336922869593,
+                    1173.1388836728954
+                  ]
+                ],
+                "nearestBoundaryEdge": {
+                  "distance": 0,
+                  "edgeIndex": 1,
+                  "points": [
+                    [
+                      -214.2689125460688,
+                      1174.3533121565677
+                    ],
+                    [
+                      -211.07614088738237,
+                      1173.7460979147315
+                    ]
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "nodeId": "2496758946",
+        "reason": "junction-cut-section-not-on-patch-boundary",
+        "roadIds": [
+          242156078
+        ],
+        "cuts": [
+          {
+            "roadId": 242156078,
+            "roadIndex": 138,
+            "pathIndex": 7,
+            "side": -1,
+            "cutDistance": 8.25,
+            "cutDistanceLimit": 8.25,
+            "boundaryGaps": [
+              {
+                "sectionSegmentIndex": 2,
+                "points": [
+                  [
+                    -613.196254101536,
+                    1489.7894413081647
+                  ],
+                  [
+                    -615.691485127291,
+                    1489.6350971210045
+                  ]
+                ],
+                "coveredUntil": 0.9884998620010138,
+                "uncovered": [
+                  [
+                    -615.6627896261555,
+                    1489.6368721004562
+                  ],
+                  [
+                    -615.691485127291,
+                    1489.6350971210045
+                  ]
+                ],
+                "nearestBoundaryEdge": {
+                  "distance": 0,
+                  "edgeIndex": 17,
+                  "points": [
+                    [
+                      -610.7010230757811,
+                      1489.9437854953248
+                    ],
+                    [
+                      -613.196254101536,
+                      1489.7894413081647
+                    ]
+                  ]
+                }
+              },
+              {
+                "sectionSegmentIndex": 3,
+                "points": [
+                  [
+                    -615.691485127291,
+                    1489.6350971210045
+                  ],
+                  [
+                    -616.4899590555325,
+                    1489.5857069811132
+                  ]
+                ],
+                "coveredUntil": 0,
+                "uncovered": [
+                  [
+                    -615.691485127291,
+                    1489.6350971210045
+                  ],
+                  [
+                    -616.4899590555325,
+                    1489.5857069811132
+                  ]
+                ],
+                "nearestBoundaryEdge": {
+                  "distance": 0.026922328333798057,
+                  "edgeIndex": 19,
+                  "points": [
+                    [
+                      -615.6627896261555,
+                      1489.6368721004562
+                    ],
+                    [
+                      -616.0110863090113,
+                      1490.4161859283458
+                    ]
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "nodeId": "666988001",
+        "reason": "junction-cut-section-not-on-patch-boundary",
+        "roadIds": [
+          52464390,
+          100485095
+        ],
+        "cuts": [
+          {
+            "roadId": 52464390,
+            "roadIndex": 14,
+            "pathIndex": 5,
+            "side": -1,
+            "cutDistance": 4.75,
+            "cutDistanceLimit": 4.75,
+            "boundaryGaps": [
+              {
+                "sectionSegmentIndex": 1,
+                "points": [
+                  [
+                    817.7415453346122,
+                    -1274.834137763276
+                  ],
+                  [
+                    817.067663590869,
+                    -1273.4940320228773
+                  ]
+                ],
+                "coveredUntil": 0.08317530148560724,
+                "uncovered": [
+                  [
+                    817.6854950174106,
+                    -1274.7226740642957
+                  ],
+                  [
+                    817.067663590869,
+                    -1273.4940320228773
+                  ]
+                ],
+                "nearestBoundaryEdge": {
+                  "distance": 0,
+                  "edgeIndex": 10,
+                  "points": [
+                    [
+                      817.9212471329438,
+                      -1275.191499294049
+                    ],
+                    [
+                      817.7415453346122,
+                      -1274.834137763276
+                    ]
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "roadId": 100485095,
+            "roadIndex": 29,
+            "pathIndex": 44,
+            "side": -1,
+            "cutDistance": 4.75,
+            "cutDistanceLimit": 4.75,
+            "boundaryGaps": [
+              {
+                "sectionSegmentIndex": 2,
+                "points": [
+                  [
+                    817.5447859405753,
+                    -1276.1086584711243
+                  ],
+                  [
+                    817.6962914310444,
+                    -1274.6163293900038
+                  ]
+                ],
+                "coveredUntil": 0.5139683912486698,
+                "uncovered": [
+                  [
+                    817.622654973777,
+                    -1275.3416484940872
+                  ],
+                  [
+                    817.6962914310444,
+                    -1274.6163293900038
+                  ]
+                ],
+                "nearestBoundaryEdge": {
+                  "distance": 0,
+                  "edgeIndex": 7,
+                  "points": [
+                    [
+                      817.3932804501061,
+                      -1277.6009875522448
+                    ],
+                    [
+                      817.5447859405753,
+                      -1276.1086584711243
+                    ]
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "nodeId": "8679359276",
+        "reason": "junction-cut-section-not-on-patch-boundary",
+        "roadIds": [
+          52464510,
+          936689992
+        ],
+        "cuts": [
+          {
+            "roadId": 52464510,
+            "roadIndex": 15,
+            "pathIndex": 76,
+            "side": 1,
+            "cutDistance": 10.75,
+            "cutDistanceLimit": 10.75,
+            "boundaryGaps": [
+              {
+                "sectionSegmentIndex": 1,
+                "points": [
+                  [
+                    -437.82538546550114,
+                    -139.5662306133549
+                  ],
+                  [
+                    -434.32609945979664,
+                    -139.63692325993472
+                  ]
+                ],
+                "coveredUntil": 0.40500436233800546,
+                "uncovered": [
+                  [
+                    -436.4081593681225,
+                    -139.59486144360494
+                  ],
+                  [
+                    -434.32609945979664,
+                    -139.63692325993472
+                  ]
+                ],
+                "nearestBoundaryEdge": {
+                  "distance": 0,
+                  "edgeIndex": 4,
+                  "points": [
+                    [
+                      -438.62522226680505,
+                      -139.5500722941367
+                    ],
+                    [
+                      -437.82538546550114,
+                      -139.5662306133549
+                    ]
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "roadId": 936689992,
+            "roadIndex": 236,
+            "pathIndex": 4,
+            "side": -1,
+            "cutDistance": 10.75,
+            "cutDistanceLimit": 10.75,
+            "boundaryGaps": [
+              {
+                "sectionSegmentIndex": 1,
+                "points": [
+                  [
+                    -440.7452730243236,
+                    -137.70915985395212
+                  ],
+                  [
+                    -438.45259788369054,
+                    -138.7059751324883
+                  ]
+                ],
+                "coveredUntil": 0.9329549376924942,
+                "uncovered": [
+                  [
+                    -438.60631043134515,
+                    -138.63914359002976
+                  ],
+                  [
+                    -438.45259788369054,
+                    -138.7059751324883
+                  ]
+                ],
+                "nearestBoundaryEdge": {
+                  "distance": 0,
+                  "edgeIndex": 0,
+                  "points": [
+                    [
+                      -441.4789290693262,
+                      -137.39017896482065
+                    ],
+                    [
+                      -440.7452730243236,
+                      -137.70915985395212
+                    ]
+                  ]
+                }
+              },
+              {
+                "sectionSegmentIndex": 2,
+                "points": [
+                  [
+                    -438.45259788369054,
+                    -138.7059751324883
+                  ],
+                  [
+                    -436.1599227430575,
+                    -139.7027904110245
+                  ]
+                ],
+                "coveredUntil": 0,
+                "uncovered": [
+                  [
+                    -438.45259788369054,
+                    -138.7059751324883
+                  ],
+                  [
+                    -436.1599227430575,
+                    -139.7027904110245
+                  ]
+                ],
+                "nearestBoundaryEdge": {
+                  "distance": 0.15534270616783158,
+                  "edgeIndex": 2,
+                  "points": [
+                    [
+                      -438.60631043134515,
+                      -138.63914359002976
+                    ],
+                    [
+                      -438.6089091067223,
+                      -138.74257087004068
+                    ]
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "nodeId": "613700989",
+        "reason": "junction-cut-section-not-on-patch-boundary",
+        "roadIds": [
+          1263494960
+        ],
+        "cuts": [
+          {
+            "roadId": 1263494960,
+            "roadIndex": 293,
+            "pathIndex": 0,
+            "side": 1,
+            "cutDistance": 4.748018539528409,
+            "cutDistanceLimit": 4.748018539528409,
+            "boundaryGaps": [
+              {
+                "sectionSegmentIndex": 0,
+                "points": [
+                  [
+                    1292.5858463647708,
+                    1544.3752748116801
+                  ],
+                  [
+                    1293.1943956810487,
+                    1544.8945702282376
+                  ]
+                ],
+                "coveredUntil": 0,
+                "uncovered": [
+                  [
+                    1292.5858463647708,
+                    1544.3752748116801
+                  ],
+                  [
+                    1293.1943956810487,
+                    1544.8945702282376
+                  ]
+                ],
+                "nearestBoundaryEdge": {
+                  "distance": 0.2032658673881894,
+                  "edgeIndex": 6,
+                  "points": [
+                    [
+                      1288.0612388963561,
+                      1544.7644043382707
+                    ],
+                    [
+                      1295.0016573437317,
+                      1543.8530362593224
+                    ]
+                  ]
+                }
+              },
+              {
+                "sectionSegmentIndex": 1,
+                "points": [
+                  [
+                    1293.1943956810487,
+                    1544.8945702282376
+                  ],
+                  [
+                    1295.0961122944177,
+                    1546.5173684049794
+                  ]
+                ],
+                "coveredUntil": 0,
+                "uncovered": [
+                  [
+                    1293.1943956810487,
+                    1544.8945702282376
+                  ],
+                  [
+                    1295.0961122944177,
+                    1546.5173684049794
+                  ]
+                ],
+                "nearestBoundaryEdge": {
+                  "distance": 0.7973715688215612,
+                  "edgeIndex": 6,
+                  "points": [
+                    [
+                      1288.0612388963561,
+                      1544.7644043382707
+                    ],
+                    [
+                      1295.0016573437317,
+                      1543.8530362593224
+                    ]
+                  ]
+                }
+              },
+              {
+                "sectionSegmentIndex": 2,
+                "points": [
+                  [
+                    1295.0961122944177,
+                    1546.5173684049794
+                  ],
+                  [
+                    1296.9978289077867,
+                    1548.1401665817211
+                  ]
+                ],
+                "coveredUntil": 0,
+                "uncovered": [
+                  [
+                    1295.0961122944177,
+                    1546.5173684049794
+                  ],
+                  [
+                    1296.9978289077867,
+                    1548.1401665817211
+                  ]
+                ],
+                "nearestBoundaryEdge": {
+                  "distance": 1.0548791395405364,
+                  "edgeIndex": 10,
+                  "points": [
+                    [
+                      1296.073032175918,
+                      1545.857366311808
+                    ],
+                    [
+                      1296.2951814219325,
+                      1547.540574060459
+                    ]
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "nodeId": "9329733741",
+        "reason": "junction-cut-section-not-on-patch-boundary",
+        "roadIds": [
+          1011237371
+        ],
+        "cuts": [
+          {
+            "roadId": 1011237371,
+            "roadIndex": 256,
+            "pathIndex": 0,
+            "side": 1,
+            "cutDistance": 4.3447163783043266,
+            "cutDistanceLimit": 4.3447163783043266,
+            "boundaryGaps": [
+              {
+                "sectionSegmentIndex": 0,
+                "points": [
+                  [
+                    -166.33265910980748,
+                    1213.0604844353766
+                  ],
+                  [
+                    -166.16949570651786,
+                    1213.8436687711667
+                  ]
+                ],
+                "coveredUntil": 0,
+                "uncovered": [
+                  [
+                    -166.33265910980748,
+                    1213.0604844353766
+                  ],
+                  [
+                    -166.16949570651786,
+                    1213.8436687711667
+                  ]
+                ],
+                "nearestBoundaryEdge": {
+                  "distance": 0.2414221793132016,
+                  "edgeIndex": 7,
+                  "points": [
+                    [
+                      -168.33028869807242,
+                      1211.2272243246898
+                    ],
+                    [
+                      -164.75707785592698,
+                      1213.9625788314356
+                    ]
+                  ]
+                }
+              },
+              {
+                "sectionSegmentIndex": 1,
+                "points": [
+                  [
+                    -166.16949570651786,
+                    1213.8436687711667
+                  ],
+                  [
+                    -165.71059863476586,
+                    1216.0463747155763
+                  ]
+                ],
+                "coveredUntil": 0,
+                "uncovered": [
+                  [
+                    -166.16949570651786,
+                    1213.8436687711667
+                  ],
+                  [
+                    -165.71059863476586,
+                    1216.0463747155763
+                  ]
+                ],
+                "nearestBoundaryEdge": {
+                  "distance": 0.7641272925397531,
+                  "edgeIndex": 7,
+                  "points": [
+                    [
+                      -168.33028869807242,
+                      1211.2272243246898
+                    ],
+                    [
+                      -164.75707785592698,
+                      1213.9625788314356
+                    ]
+                  ]
+                }
+              },
+              {
+                "sectionSegmentIndex": 2,
+                "points": [
+                  [
+                    -165.71059863476586,
+                    1216.0463747155763
+                  ],
+                  [
+                    -165.25170156301385,
+                    1218.249080659986
+                  ]
+                ],
+                "coveredUntil": 0,
+                "uncovered": [
+                  [
+                    -165.71059863476586,
+                    1216.0463747155763
+                  ],
+                  [
+                    -165.25170156301385,
+                    1218.249080659986
+                  ]
+                ],
+                "nearestBoundaryEdge": {
+                  "distance": 0.2852283884321865,
+                  "edgeIndex": 10,
+                  "points": [
+                    [
+                      -164.7421745406598,
+                      1215.2592105124688
+                    ],
+                    [
+                      -165.63403973805137,
+                      1216.413857419806
+                    ]
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "nodeId": "2496769815",
+        "reason": "junction-cut-section-not-on-patch-boundary",
+        "roadIds": [
+          242157191
+        ],
+        "cuts": [
+          {
+            "roadId": 242157191,
+            "roadIndex": 145,
+            "pathIndex": 46,
+            "side": 1,
+            "cutDistance": 3.2556882337786988,
+            "cutDistanceLimit": 3.2556882337786988,
+            "boundaryGaps": [
+              {
+                "sectionSegmentIndex": 1,
+                "points": [
+                  [
+                    -1029.8255385403265,
+                    116.45733421282961
+                  ],
+                  [
+                    -1030.2957192172962,
+                    114.00194623309926
+                  ]
+                ],
+                "coveredUntil": 0.8875879234702516,
+                "uncovered": [
+                  [
+                    -1030.2428652310539,
+                    114.27796149458693
+                  ],
+                  [
+                    -1030.2957192172962,
+                    114.00194623309926
+                  ]
+                ],
+                "nearestBoundaryEdge": {
+                  "distance": 0,
+                  "edgeIndex": 15,
+                  "points": [
+                    [
+                      -1029.6750807236963,
+                      117.24305836634335
+                    ],
+                    [
+                      -1029.8255385403265,
+                      116.45733421282961
+                    ]
+                  ]
+                }
+              },
+              {
+                "sectionSegmentIndex": 2,
+                "points": [
+                  [
+                    -1030.2957192172962,
+                    114.00194623309926
+                  ],
+                  [
+                    -1030.7658998942659,
+                    111.54655825336891
+                  ]
+                ],
+                "coveredUntil": 0,
+                "uncovered": [
+                  [
+                    -1030.2957192172962,
+                    114.00194623309926
+                  ],
+                  [
+                    -1030.7658998942659,
+                    111.54655825336891
+                  ]
+                ],
+                "nearestBoundaryEdge": {
+                  "distance": 0.056377671984898785,
+                  "edgeIndex": 18,
+                  "points": [
+                    [
+                      -1030.2730290272145,
+                      114.2865797220614
+                    ],
+                    [
+                      -1030.7304303351955,
+                      112.68567514412841
+                    ]
+                  ]
+                }
+              },
+              {
+                "sectionSegmentIndex": 3,
+                "points": [
+                  [
+                    -1030.7658998942659,
+                    111.54655825336891
+                  ],
+                  [
+                    -1030.9163577108961,
+                    110.76083409985519
+                  ]
+                ],
+                "coveredUntil": 0,
+                "uncovered": [
+                  [
+                    -1030.7658998942659,
+                    111.54655825336891
+                  ],
+                  [
+                    -1030.9163577108961,
+                    110.76083409985519
+                  ]
+                ],
+                "nearestBoundaryEdge": {
+                  "distance": 0.2851651174287395,
+                  "edgeIndex": 19,
+                  "points": [
+                    [
+                      -1030.7304303351955,
+                      112.68567514412841
+                    ],
+                    [
+                      -1031.1996673316473,
+                      111.07828883713354
+                    ]
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "nodeId": "3986680284",
+        "reason": "junction-cut-section-not-on-patch-boundary",
+        "roadIds": [
+          395872570
+        ],
+        "cuts": [
+          {
+            "roadId": 395872570,
+            "roadIndex": 183,
+            "pathIndex": 0,
+            "side": 1,
+            "cutDistance": 4.75,
+            "cutDistanceLimit": 4.75,
+            "boundaryGaps": [
+              {
+                "sectionSegmentIndex": 3,
+                "points": [
+                  [
+                    354.61091249186416,
+                    -1728.5611574644274
+                  ],
+                  [
+                    354.47046311522877,
+                    -1728.1866257933998
+                  ]
+                ],
+                "coveredUntil": 0.9281052661551782,
+                "uncovered": [
+                  [
+                    354.48056068578063,
+                    -1728.2135526482048
+                  ],
+                  [
+                    354.47046311522877,
+                    -1728.1866257933998
+                  ]
+                ],
+                "nearestBoundaryEdge": {
+                  "distance": 0,
+                  "edgeIndex": 12,
+                  "points": [
+                    [
+                      355.13759765424675,
+                      -1729.9656512307808
+                    ],
+                    [
+                      354.61091249186416,
+                      -1728.5611574644274
+                    ]
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

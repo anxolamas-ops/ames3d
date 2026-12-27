@@ -1,0 +1,132 @@
+{
+  "id": "NORTH-02",
+  "bounds": [
+    42.9168,
+    -8.664,
+    42.928,
+    -8.6326903993
+  ],
+  "files": [
+    {
+      "path": "building-parts.gml",
+      "bytes": 720151,
+      "sha256": "d220470f2d5ab81b3fd7742965b9203990ee595c0c54fc7cb3aa6df82d23aa36"
+    },
+    {
+      "path": "building-parts.gml.source.json",
+      "bytes": 385,
+      "sha256": "1f96298c1efa8c04eaa5f7f2045a35bc9c825d6fbe44952d7a106628ac9fbe63"
+    },
+    {
+      "path": "buildings.gml",
+      "bytes": 454867,
+      "sha256": "7de195227ced6d8a21ac1b0f35a76f060b05f124fd00d3547809f13794629dfe"
+    },
+    {
+      "path": "buildings.gml.source.json",
+      "bytes": 381,
+      "sha256": "314f9d704b774a6489aa184e06560b93362d3218ad43be798c80296f18cee3ad"
+    },
+    {
+      "path": "dem-source.json",
+      "bytes": 546,
+      "sha256": "01f68e9e57f9497ac5bca43fcf9341252a17cb352130c92f33560790893887e5"
+    },
+    {
+      "path": "mdt5.tif",
+      "bytes": 357316,
+      "sha256": "657d0ad4225d20caae4cb3ca4dd275bb9b79daeab38a5584e0d6148725751fa8"
+    },
+    {
+      "path": "mdt5.tif.source.json",
+      "bytes": 357,
+      "sha256": "3d9221f2d3fc6a4f8a10a2d06b73c1b53b5e48929925007aef405a66d05146fb"
+    },
+    {
+      "path": "north-dem.bin",
+      "bytes": 513000,
+      "sha256": "355121db757afb7de53c3e7b39af0f60b16c0e65592a6036f7c3a0c55d90e23a"
+    },
+    {
+      "path": "north-ortho.jpg",
+      "bytes": 6196153,
+      "sha256": "7957d8bc909869d8ca0d3e26f53ca1609e299a71b349e79fdb71123d8f0caf77"
+    },
+    {
+      "path": "ortho-0-0.jpg",
+      "bytes": 607827,
+      "sha256": "47d802264cb3a71fcbe1becac1c5d5e5c542baca9b31eb35b641b297e478ddd2"
+    },
+    {
+      "path": "ortho-0-0.jpg.source.json",
+      "bytes": 421,
+      "sha256": "f0f46549e16e62b43c1edaca7a1526b6180a3d1eb3e5938be4610e1a080b02d2"
+    },
+    {
+      "path": "ortho-0-1.jpg",
+      "bytes": 671367,
+      "sha256": "67a14ddcdcd171629a96516116c8a42addb8fbe47a31150fe92546b475cf562d"
+    },
+    {
+      "path": "ortho-0-1.jpg.source.json",
+      "bytes": 422,
+      "sha256": "9645eeff445e7a8f6c2b58faa280a105896c8a30e77042d40f40cd63736ee021"
+    },
+    {
+      "path": "ortho-1-0.jpg",
+      "bytes": 690804,
+      "sha256": "d24ffce156acf6e7910f68ba023675b3bec3449a0b5a50a62ea646ec85fb049f"
+    },
+    {
+      "path": "ortho-1-0.jpg.source.json",
+      "bytes": 428,
+      "sha256": "3ab9bc864b61622579b1091f51340d9f054dceeb4622a36fba9be284135b7e49"
+    },
+    {
+      "path": "ortho-1-1.jpg",
+      "bytes": 788278,
+      "sha256": "70470e313b10fd8cd7b2f519bfd817fcf327727588b779e3e0b3e8948a86cb02"
+    },
+    {
+      "path": "ortho-1-1.jpg.source.json",
+      "bytes": 429,
+      "sha256": "8cf8666369f2eb9f1a2060b0b15af1c7cfbadf0c8be374b7d23f0c25a458fc39"
+    },
+    {
+      "path": "ortho-source.json",
+      "bytes": 399,
+      "sha256": "633a1b0494f02434498c8ef25d5d34fa5dfcd25332abadbdfdc0b93cc66ba40f"
+    },
+    {
+      "path": "osm-map.xml",
+      "bytes": 646021,
+      "sha256": "21116c791bcb8b82ee6e11c309a1f90f5f3ed71bba0385da020071343d4b54c0"
+    },
+    {
+      "path": "osm-map.xml.source.json",
+      "bytes": 250,
+      "sha256": "770ddd079720680f2272584affd5f66b7c7745f357b445d516178a004ad3395d"
+    },
+    {
+      "path": "osm.json",
+      "bytes": 122502,
+      "sha256": "44e4f2e87f78548503c9b5056bfd7f6d31b4bad2dcc8ee4775df453708d5931e"
+    },
+    {
+      "path": "scene.json",
+      "bytes": 218186,
+      "sha256": "f91b7cf4edab310ed88b28559480b982922d8515723ee76a333fec8df1dea477"
+    },
+    {
+      "path": "trees.json",
+      "bytes": 356387,
+      "sha256": "0aec07b95dd054340b64db0e40116594b1dcc466419263a23455619d93c8a7cb"
+    }
+  ],
+  "totalBytes": 12346877,
+  "attribution": [
+    "IGN/CNIG (MDT5/PNOA), CC BY 4.0 scne.es",
+    "Dirección General del Catastro",
+    "OpenStreetMap contributors, ODbL"
+  ]
+}

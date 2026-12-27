@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "file": "valley-water.bin",
+  "sha256": "0f7b9f6892e8ed75a753bb4ada76c43070ca492c800572c2dc322d0b1065200e",
+  "byteLength": 9583588,
+  "byteOrder": "little-endian",
+  "layout": {
+    "renderPositions": {
+      "offset": 0,
+      "length": 466554,
+      "byteLength": 1866216,
+      "type": "float32"
+    },
+    "positions": {
+      "offset": 1866216,
+      "length": 466554,
+      "byteLength": 1866216,
+      "type": "float32"
+    },
+    "aRd": {
+      "offset": 3732432,
+      "length": 622072,
+      "byteLength": 2488288,
+      "type": "float32"
+    },
+    "indices": {
+      "offset": 6220720,
+      "length": 840717,
+      "byteLength": 3362868,
+      "type": "uint32"
+    }
+  },
+  "positionOrigin": [
+    359.5002029369179,
+    0,
+    81.36917744720517
+  ],
+  "sourcePositionOrigin": [
+    -63.392588811129,
+    0,
+    16.03696309173641
+  ],
+  "inputs": {
+    "world/roads-on.json": "78b10358375028324b0dfff717d25b862e9eb79a9d2ed3eb21a5cfde42abc4c2",
+    "world/roads-on.bin": "b4727db0fa778f45b861f1a7edd45c5808731f2a74d6d2b610602f9fec69b13d",
+    "world/meta.json": "a95f47a7463e156fd7ca9bebdac8344920585ca8c4878e2203f83183b14da33f",
+    "world/dem.bin": "93744b2976a8bb750076634aa7b9cd269b97ebdea1d6eb00b35cdcbb6e65e7ba",
+    "js/road-cache.mjs": "e1f1ae3fdf5b51b7e7f5f96c61ee063b9dad543807006cda080d4936a4e5693e",
+    "js/road-topology.mjs": "2f443cffc9f6b6c4962f8a6c63a0612eb1d2d32d3c1bf5b89cab11c3dd5c6ef7",
+    "js/valley-water-fit.mjs": "99600d2be23162e0c4db38db35494ff8e17d56a28109ba3b30ec2b05598bfb22",
+    "tools/prepare-valley-water.mjs": "6eeb1c4b9f3cc9e0c774837f4e5b1a47cd68b23dbfbc5fe21b7ac77fdb4a367b"
+  },
+  "dem": {
+    "GS": 2,
+    "I0": 639,
+    "J0": 903,
+    "hmin": 43.08
+  },
+  "method": "road water batch transformed to absolute coordinates and clipped to DEM triangular facets with lift 0.1 m; rendered coordinates are relative to positionOrigin",
+  "stats": {
+    "inputTriangles": 5586,
+    "clippedTriangles": 5586,
+    "outputTriangles": 280239,
+    "subCellsVisited": 219570,
+    "droppedFloat32DegenerateTriangles": 46,
+    "droppedFloat32DegenerateAreaM2": 0.0000015541445463895798,
+    "maxDroppedFloat32DegenerateWidthM": 0.000043158372875155485,
+    "outputVertices": 155518,
+    "subCellSize": 2,
+    "sourceVertices": 3410,
+    "sourceBounds": {
+      "minX": -377.7141830494103,
+      "maxX": 1096.714588923246,
+      "minZ": -1641.693383587951,
+      "maxZ": 1804.4317384823614
+    },
+    "bounds": {
+      "minX": -377.7141525318321,
+      "maxX": 1096.714558405668,
+      "minY": 0.10147318243980408,
+      "maxY": 169.46388244628906,
+      "minZ": -1641.6933225527948,
+      "maxZ": 1804.4316774472052
+    },
+    "testedCentroids": 280239,
+    "centroidToleranceM": 0.0002,
+    "maxCentroidErrorM": 0.00011921305558929007,
+    "minCentroidClearanceM": 0.09988078694441072
+  },
+  "limitations": [
+    "Not connected to the viewer; bridge water must be clipped before activation.",
+    "No LOD above 0 or hydraulics certified; no width, water level or historical date inferred.",
+    "Float32-degenerate facets are discarded as reported in stats."
+  ]
+}

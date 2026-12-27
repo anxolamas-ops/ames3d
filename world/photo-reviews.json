@@ -1,0 +1,335 @@
+{
+  "schemaVersion": 1,
+  "entries": {
+    "8807401NH2580N": {
+      "sha256": "eee75326e8ebc73ab9f149a03e8e1050b6bab90656c774f3f71b4dacd340ffef",
+      "dateLabel": "FEBRERO 2015",
+      "notes": "Volume central de duas plantas, fachada gris gastada, tres fiestras superiores brancas e porta central inferior de madeira. Cuberta principal a duas augas de tella; anexos baixos con outras cubertas non deben adoptar a forma principal. Parra sen follas diante e vexetacion espontanea. Unha cheminea principal visible, sen reconto seguro de todos os volumes.",
+      "attributes": {
+        "floors": {"status": "observed", "value": 2, "confidence": "high"},
+        "facade": {"status": "observed", "value": "mixto", "confidence": "medium"},
+        "windowFrames": {"status": "observed", "value": "white", "confidence": "high"},
+        "windowLayout": {"status": "observed", "value": "regular", "confidence": "medium"},
+        "roofType": {"status": "observed", "value": "gable", "confidence": "high"},
+        "roofCover": {"status": "observed", "value": "tile", "confidence": "high"},
+        "parra": {"status": "observed", "value": true, "confidence": "high"},
+        "chimneyCount": {"status": "unknown", "value": null, "confidence": null}
+      }
+    },
+    "8807402NH2580N": {
+      "sha256": "0cfe869a54de92ba80f98343824ad7f25d8597edeacee02a0db126798e9dfb91",
+      "dateLabel": "FEBRERO 2015",
+      "notes": "Casa principal de duas plantas con pedra vista e panos de revoco amarelo gastado; non aplicar amarelo a toda a fachada. Cuberta a duas augas e carpinteria branca. Anexo amarelo baixo de garaxe con cuberta propia. Parra sobre tubos metalicos diante, macetas na entrada e chemineas de dous volumes sen asignacion segura.",
+      "attributes": {
+        "floors": {"status": "observed", "value": 2, "confidence": "high"},
+        "facade": {"status": "observed", "value": "mixto", "confidence": "high"},
+        "windowFrames": {"status": "observed", "value": "white", "confidence": "high"},
+        "roofType": {"status": "observed", "value": "gable", "confidence": "high"},
+        "roofCover": {"status": "observed", "value": "tile", "confidence": "high"},
+        "parra": {"status": "observed", "value": true, "confidence": "high"},
+        "potsFlowers": {"status": "observed", "value": true, "confidence": "high"},
+        "chimneyCount": {"status": "unknown", "value": null, "confidence": null}
+      }
+    },
+    "8807403NH2580N": {
+      "sha256": "04145785a415c0f0c89e7b1e1bd2c1400dff5108dda998679c7fd251b7ede649",
+      "dateLabel": "FEBRERO 2015",
+      "notes": "Foto proxima dun peche con porton de madeira, muro de pedra e parche de morteiro. O volume visible detras ten pedra irregular rejuntada e un oco pequeno sen carpinteria visible. Non extrapolar ese anexo nin o peche a todas as fachadas ou plantas da referencia; non se ve a forma global da cuberta.",
+      "attributes": {
+        "gate": {"status": "observed", "value": "wood", "confidence": "high"},
+        "stoneWall": {"status": "observed", "value": true, "confidence": "high"},
+        "floors": {"status": "occluded", "value": null, "confidence": null},
+        "facade": {"status": "unknown", "value": null, "confidence": null},
+        "roofType": {"status": "occluded", "value": null, "confidence": null},
+        "roofCover": {"status": "occluded", "value": null, "confidence": null},
+        "windowFrames": {"status": "occluded", "value": null, "confidence": null}
+      }
+    },
+    "8611701NH2581S": {
+      "sha256": "c9bc3a1918ac0776822ded264283f93d697569fe030e92b39848a872977364ba",
+      "dateLabel": "FEBRERO 2015",
+      "notes": "Duas plantas, revoco vermello, cantarias nas esquinas e galeria branca no extremo dereito da fachada visible. Muro baixo con reixa metalica; non se coñeceu a orientacion da toma.",
+      "attributes": {
+        "floors": {"status": "observed", "value": 2, "confidence": "high"},
+        "galeria": {"status": "observed", "value": true, "confidence": "high"},
+        "roofType": {"status": "observed", "value": "hipped", "confidence": "high"},
+        "roofCover": {"status": "observed", "value": "tile", "confidence": "high"},
+        "chimneyCount": {"status": "observed", "value": 2, "confidence": "high"},
+        "windowFrames": {"status": "observed", "value": "white", "confidence": "high"},
+        "windowLayout": {"status": "observed", "value": "gallery", "confidence": "high"},
+        "stoneWall": {"status": "observed", "value": true, "confidence": "high"},
+        "gate": {"status": "observed", "value": "metal", "confidence": "high"}
+      }
+    },
+    "8611703NH2581S": {
+      "sha256": "aff6e0cea19cf7bfdbb4d12c319696838ffe147ab23cbff5a91be15c8384b779",
+      "dateLabel": "FEBRERO 2015",
+      "notes": "Conxunto antigo pegado a outras casas: revoco gastado e mamposteria vista na testeira, cheminea de pedra e parra sen follas. A casa restaurada da dereita non debe confundirse coa referencia central.",
+      "attributes": {
+        "floors": {"status": "observed", "value": 2, "confidence": "medium"},
+        "facade": {"status": "observed", "value": "mixto", "confidence": "high"},
+        "roofType": {"status": "observed", "value": "gable", "confidence": "medium"},
+        "roofCover": {"status": "observed", "value": "tile", "confidence": "high"},
+        "chimneyCount": {"status": "observed", "value": 1, "confidence": "medium"},
+        "parra": {"status": "observed", "value": true, "confidence": "high"},
+        "windowLayout": {"status": "occluded", "value": null, "confidence": null}
+      }
+    },
+    "8611714NH2580N": {
+      "sha256": "500663f49841df8a5e6276458092c7bc4868dc40c8f36ace5fc86c41ffa7372e",
+      "dateLabel": "FEBRERO 2015",
+      "notes": "Unha planta visible na entrada e posible nivel inferior pola pendente: non fixar o total de plantas. Galeria de entrada branca, tellado a duas augas e anexo baixo a dereita. Hai chemineas de varios volumes, sen asignacion segura por pegada.",
+      "attributes": {
+        "facade": {"status": "observed", "value": "revoco_branco", "confidence": "high"},
+        "galeria": {"status": "observed", "value": true, "confidence": "high"},
+        "roofType": {"status": "observed", "value": "gable", "confidence": "high"},
+        "roofCover": {"status": "observed", "value": "tile", "confidence": "high"},
+        "windowFrames": {"status": "observed", "value": "white", "confidence": "high"},
+        "stoneWall": {"status": "observed", "value": true, "confidence": "high"},
+        "gate": {"status": "observed", "value": "metal", "confidence": "high"},
+        "floors": {"status": "unknown", "value": null, "confidence": null},
+        "chimneyCount": {"status": "unknown", "value": null, "confidence": null}
+      }
+    },
+    "8207107NH2580N": {
+      "sha256": "f860f5de7109c42d114a8ea70ce91272c996bc673cc08cbd031c66896ce9964b",
+      "dateLabel": "FEBRERO 2015",
+      "notes": "Edificio non residencial de planta baixa: revoco branco, carpinteria de madeira escura e portico frontal de tres arcos visibles. A cuberta esta maiormente oculta polas arbores. Non xerar unha galeria residencial nin ocos regulares.",
+      "attributes": {
+        "floors": {"status": "observed", "value": 1, "confidence": "high"},
+        "facade": {"status": "observed", "value": "revoco_branco", "confidence": "high"},
+        "windowFrames": {"status": "observed", "value": "wood", "confidence": "high"},
+        "windowLayout": {"status": "observed", "value": "arcade", "confidence": "high"},
+        "roofType": {"status": "occluded", "value": null, "confidence": null},
+        "roofCover": {"status": "occluded", "value": null, "confidence": null}
+      }
+    },
+    "8307601NH2580N": {
+      "sha256": "47f30ac2605e207defe9f0f67383bf33ab256773a8b82bffec486d1530bb72d2",
+      "dateLabel": "FEBRERO 2015",
+      "notes": "Casa amarela de duas plantas e pequeno oco na testeira baixo a cuberta. Dous ocos superiores, porta central inferior e ocos laterais; marcos brancos, muro e reixa, anexo de garaxe a dereita. Non contar o pequeno oco da testeira como planta completa.",
+      "attributes": {
+        "floors": {"status": "observed", "value": 2, "confidence": "high"},
+        "roofType": {"status": "observed", "value": "gable", "confidence": "high"},
+        "roofCover": {"status": "observed", "value": "tile", "confidence": "high"},
+        "chimneyCount": {"status": "observed", "value": 1, "confidence": "medium"},
+        "windowFrames": {"status": "observed", "value": "white", "confidence": "high"},
+        "windowLayout": {"status": "observed", "value": "regular", "confidence": "high"},
+        "stoneWall": {"status": "observed", "value": true, "confidence": "high"},
+        "gate": {"status": "observed", "value": "metal", "confidence": "high"}
+      }
+    },
+    "8408110NH2580N": {
+      "sha256": "e476852c1a1e624709a0b0015816b98e420100b6d615f53246ae17fee78308e3",
+      "dateLabel": "FEBRERO 2015",
+      "notes": "Casa amarelo claro de duas plantas; a oliveira oculta boa parte da fachada. Balcon superior e terraza lateral sobre volume baixo, con escaleira exterior dereita. Dous condutos visibles sobre a cuberta; forma completa do tellado non verificable.",
+      "attributes": {
+        "floors": {"status": "observed", "value": 2, "confidence": "high"},
+        "roofType": {"status": "unknown", "value": null, "confidence": null},
+        "roofCover": {"status": "observed", "value": "tile", "confidence": "high"},
+        "chimneyCount": {"status": "observed", "value": 2, "confidence": "medium"},
+        "windowFrames": {"status": "observed", "value": "white", "confidence": "high"},
+        "windowLayout": {"status": "occluded", "value": null, "confidence": null},
+        "entryStairs": {"status": "observed", "value": "side", "confidence": "high"}
+      }
+    },
+    "8704601NH2580S": {
+      "sha256": "bcd8e7ecfa91dae0aa63ba1e1e29593114fee0f84c25bdee39eb4b8ff02eda65",
+      "dateLabel": "FEBRERO 2015",
+      "notes": "Duas plantas, revestimento de pedra irregular con xuntas escuras e paneis brancos. Galeria acristalada longa na planta superior con carpinteria escura, persianas e acceso acristalado inferior. Non repetir a galeria en todas as fachadas sen identificar o lado.",
+      "attributes": {
+        "floors": {"status": "observed", "value": 2, "confidence": "high"},
+        "facade": {"status": "observed", "value": "mixto", "confidence": "high"},
+        "galeria": {"status": "observed", "value": true, "confidence": "high"},
+        "roofType": {"status": "unknown", "value": null, "confidence": null},
+        "roofCover": {"status": "observed", "value": "tile", "confidence": "high"},
+        "windowFrames": {"status": "observed", "value": "dark", "confidence": "high"},
+        "windowLayout": {"status": "observed", "value": "gallery", "confidence": "high"}
+      }
+    },
+    "8807404NH2580N": {
+      "sha256": "28b3792d75d97a921781505130cf7f9aa9797dac3968b26434174771e92789fd",
+      "dateLabel": "FEBRERO 2015",
+      "notes": "Revoco branco agrisado de duas plantas, carpinteria clara e grandes ocos irregulares; acceso cuberto no extremo dereito. Horreo visible atras a esquerda, pero a sua pertenza a parcela necesita contraste. A cuberta non se ve enteira.",
+      "attributes": {
+        "floors": {"status": "observed", "value": 2, "confidence": "high"},
+        "facade": {"status": "observed", "value": "revoco_branco", "confidence": "high"},
+        "windowFrames": {"status": "observed", "value": "white", "confidence": "high"},
+        "windowLayout": {"status": "observed", "value": "irregular", "confidence": "high"},
+        "roofType": {"status": "occluded", "value": null, "confidence": null},
+        "horreo": {"status": "unknown", "value": null, "confidence": null}
+      }
+    },
+    "8607102NH2580N": {
+      "sha256": "3e7d829e24721606343a41288e54016665adcea2891f312e963477f4b05ceeaa",
+      "dateLabel": "FEBRERO 2015",
+      "notes": "Duas plantas, revoco gris sen pintura, tres ocos superiores e dous inferiores arredor da porta central. Persianas e carpinteria brancas, reixas nas ventás inferiores, cuberta a duas augas e cheminea de ladrillo vista.",
+      "attributes": {
+        "floors": {"status": "observed", "value": 2, "confidence": "high"},
+        "roofType": {"status": "observed", "value": "gable", "confidence": "high"},
+        "roofCover": {"status": "observed", "value": "tile", "confidence": "high"},
+        "chimneyCount": {"status": "observed", "value": 1, "confidence": "medium"},
+        "windowFrames": {"status": "observed", "value": "white", "confidence": "high"},
+        "windowLayout": {"status": "observed", "value": "regular", "confidence": "high"},
+        "gate": {"status": "observed", "value": "metal", "confidence": "high"}
+      }
+    },
+    "8609701NH2580N": {
+      "sha256": "614d5a77e937afa3b5a28d92e0ac92001d353881cb4a8c3bad24e9e88156ac3a",
+      "dateLabel": "FEBRERO 2015",
+      "notes": "Casa de pedra con duas plantas visibles, ocos estreitos e carpinteria de madeira. Na testeira hai un pequeno oco adicional baixo o tellado, non unha terceira planta completa. Portal metalico verde e volume baixo lateral.",
+      "attributes": {
+        "floors": {"status": "observed", "value": 2, "confidence": "high"},
+        "facade": {"status": "observed", "value": "granito", "confidence": "high"},
+        "roofType": {"status": "observed", "value": "gable", "confidence": "high"},
+        "roofCover": {"status": "observed", "value": "tile", "confidence": "high"},
+        "windowFrames": {"status": "observed", "value": "wood", "confidence": "high"},
+        "windowLayout": {"status": "observed", "value": "irregular", "confidence": "high"},
+        "gate": {"status": "observed", "value": "metal", "confidence": "high"}
+      }
+    },
+    "8609704NH2580N": {
+      "sha256": "2d2def160e64fe897a05f3b258e92b36de968e17e320290499914ef9986b250d",
+      "dateLabel": "FEBRERO 2015",
+      "notes": "Alpendre baixo de revoco gris gastado, dous accesos metalicos e cuberta de placas onduladas con remates de tella. A construcion de pedra do fondo non e a pegada central. Non engadir ventás residenciais.",
+      "attributes": {
+        "floors": {"status": "observed", "value": 1, "confidence": "high"},
+        "roofType": {"status": "observed", "value": "shed", "confidence": "medium"},
+        "roofCover": {"status": "observed", "value": "sheet", "confidence": "high"},
+        "windowLayout": {"status": "unknown", "value": null, "confidence": null}
+      }
+    },
+    "8609708NH2580N": {
+      "sha256": "ab66d7ea69d26c4b5912f78fd31f0cecffe81ccbcd9f1b5e419690853d30f124",
+      "dateLabel": "28/06/2004",
+      "notes": "Casa gris con cuberta a duas augas. Arbores e sebes ocultan a fachada e o total de plantas. Escaleira de entrada visible no centro dereito, pequenas cubertas de anexos a esquerda. Non interpretar a vexetacion como ausencia de ocos.",
+      "attributes": {
+        "floors": {"status": "occluded", "value": null, "confidence": null},
+        "roofType": {"status": "observed", "value": "gable", "confidence": "medium"},
+        "roofCover": {"status": "observed", "value": "tile", "confidence": "medium"},
+        "entryStairs": {"status": "observed", "value": "front", "confidence": "high"},
+        "hedge": {"status": "observed", "value": true, "confidence": "high"},
+        "windowLayout": {"status": "occluded", "value": null, "confidence": null}
+      }
+    },
+    "8609709NH2580N": {
+      "sha256": "1040048bf2e4e64c3d2c2a54217e9a109ca01d11455bf2252ce058ae03a8fb9a",
+      "dateLabel": null,
+      "notes": "Garaxe prefabricado de paneis claros, unha planta, cuberta de chapa pouco inclinada, porta ancha metalica e pequena ventá lateral. Non tratar os paneis como granito nin a pequena ventá como patrón residencial.",
+      "attributes": {
+        "floors": {"status": "observed", "value": 1, "confidence": "high"},
+        "facade": {"status": "unknown", "value": null, "confidence": null},
+        "roofType": {"status": "observed", "value": "shed", "confidence": "medium"},
+        "roofCover": {"status": "observed", "value": "sheet", "confidence": "high"},
+        "windowLayout": {"status": "unknown", "value": null, "confidence": null}
+      }
+    },
+    "8610501NH2581S": {
+      "sha256": "de7ec1e514a68fbadc481408c48741d9e66dcc3ab27b92c2a1388c9857f09902",
+      "dateLabel": "FEBRERO 2015",
+      "notes": "Casa de mamposteria con cantarias nos ocos, duas plantas, cuberta a duas augas e cheminea revocada. Ventás superiores pequenas e carpinteria de madeira; acceso inferior parcial. Hai outras cubertas e chemineas veciñas no fondo.",
+      "attributes": {
+        "floors": {"status": "observed", "value": 2, "confidence": "high"},
+        "facade": {"status": "observed", "value": "granito", "confidence": "high"},
+        "roofType": {"status": "observed", "value": "gable", "confidence": "high"},
+        "roofCover": {"status": "observed", "value": "tile", "confidence": "high"},
+        "windowFrames": {"status": "observed", "value": "wood", "confidence": "high"},
+        "windowLayout": {"status": "observed", "value": "irregular", "confidence": "high"}
+      }
+    },
+    "8610502NH2581S": {
+      "sha256": "9a1202a2f157f3118b7afd2be488da5b9566f56596ec818199ee830507c27e19",
+      "dateLabel": "FEBRERO 2015",
+      "notes": "Volume baixo de pedra dunha planta, porta grande de madeira e cuberta a duas augas. A cheminea vermella queda detras e pode pertencer a outro volume: non asignala automaticamente.",
+      "attributes": {
+        "floors": {"status": "observed", "value": 1, "confidence": "high"},
+        "facade": {"status": "observed", "value": "granito", "confidence": "high"},
+        "roofType": {"status": "observed", "value": "gable", "confidence": "high"},
+        "roofCover": {"status": "observed", "value": "tile", "confidence": "high"},
+        "chimneyCount": {"status": "unknown", "value": null, "confidence": null},
+        "windowLayout": {"status": "unknown", "value": null, "confidence": null}
+      }
+    },
+    "8611702NH2581S": {
+      "sha256": "7ae987bf065784504b1bf7a88375035fa5e6fe29bbe55673f9bef43dd364c1fc",
+      "dateLabel": "FEBRERO 2015",
+      "notes": "Casa restaurada de pedra, duas plantas e pequeno oco baixo a cumieira, cuberta a duas augas, anexo baixo pegado e carpinteria escura verdosa. Muro e portal verdes; a cheminea grande do fondo pertence posiblemente a casa veciña.",
+      "attributes": {
+        "floors": {"status": "observed", "value": 2, "confidence": "high"},
+        "facade": {"status": "observed", "value": "granito", "confidence": "high"},
+        "roofType": {"status": "observed", "value": "gable", "confidence": "high"},
+        "roofCover": {"status": "observed", "value": "tile", "confidence": "high"},
+        "windowFrames": {"status": "unknown", "value": null, "confidence": null},
+        "windowLayout": {"status": "observed", "value": "irregular", "confidence": "high"},
+        "stoneWall": {"status": "observed", "value": true, "confidence": "high"},
+        "gate": {"status": "observed", "value": "metal", "confidence": "high"}
+      }
+    },
+    "8611704NH2581S": {
+      "sha256": "9346df1d0895fbd374b26b74beaca23d8552362197cc6e777dbc613ade234fc0",
+      "dateLabel": "FEBRERO 2015",
+      "notes": "A foto mostra un pequeno volume deteriorado con revoco branco, zocalo de pedra, porta de madeira e cuberta ondulada incompleta. Hai discordancia co volume principal catastral de duas plantas: non cambiar as plantas nin a forma global sen aclarar a asociacion.",
+      "attributes": {
+        "floors": {"status": "unknown", "value": null, "confidence": null},
+        "roofType": {"status": "unknown", "value": null, "confidence": null},
+        "roofCover": {"status": "observed", "value": "sheet", "confidence": "low"},
+        "windowLayout": {"status": "occluded", "value": null, "confidence": null}
+      }
+    },
+    "8611705NH2581S": {
+      "sha256": "9f926847fb50e0fc3dc9d6a999603e56863e08dd86e25427d6c7d2fc3a049252",
+      "dateLabel": "FEBRERO 2015",
+      "notes": "Duas plantas con fachada de pedra irregular e cantarias grandes, ocos de alturas distintas e carpinteria branca. Porta inferior e varias macetas a pe de fachada; cuberta de tella vista de perfil, sen forma global segura.",
+      "attributes": {
+        "floors": {"status": "observed", "value": 2, "confidence": "high"},
+        "facade": {"status": "observed", "value": "granito", "confidence": "high"},
+        "roofType": {"status": "unknown", "value": null, "confidence": null},
+        "roofCover": {"status": "observed", "value": "tile", "confidence": "high"},
+        "windowFrames": {"status": "observed", "value": "white", "confidence": "high"},
+        "windowLayout": {"status": "observed", "value": "irregular", "confidence": "high"},
+        "potsFlowers": {"status": "observed", "value": true, "confidence": "high"}
+      }
+    },
+    "8611706NH2581S": {
+      "sha256": "01f00736c4f57d24b6ef7a9e5267647a452c4a5e55430e032b7984671bd2c0f1",
+      "dateLabel": "FEBRERO 2015",
+      "notes": "Casa de pedra con baixo e primeira planta, mais volume elevado central de tres ocos na cuberta. Non estender ese terceiro nivel a toda a pegada. Portico inferior de tella sobre dous piares visibles; carpinteria branca e varias macetas.",
+      "attributes": {
+        "floors": {"status": "unknown", "value": null, "confidence": null},
+        "facade": {"status": "observed", "value": "granito", "confidence": "high"},
+        "roofType": {"status": "unknown", "value": null, "confidence": null},
+        "roofCover": {"status": "observed", "value": "tile", "confidence": "high"},
+        "windowFrames": {"status": "observed", "value": "white", "confidence": "high"},
+        "windowLayout": {"status": "observed", "value": "irregular", "confidence": "high"},
+        "potsFlowers": {"status": "observed", "value": true, "confidence": "high"}
+      }
+    },
+    "8611707NH2581S": {
+      "sha256": "13f731e6af443bf0935f32b98535eefee2e13979aed492bea994edfb04882924",
+      "dateLabel": "FEBRERO 2015",
+      "notes": "Conxunto de duas plantas arredor dun patio: revoco gastado, pedra e cubertas baixas de anexos. Parra na zona esquerda e estrutura de madeira diante; a foto inclue partes de referencias veciñas e oculta varios accesos.",
+      "attributes": {
+        "floors": {"status": "observed", "value": 2, "confidence": "medium"},
+        "facade": {"status": "observed", "value": "mixto", "confidence": "high"},
+        "roofType": {"status": "unknown", "value": null, "confidence": null},
+        "roofCover": {"status": "observed", "value": "tile", "confidence": "medium"},
+        "parra": {"status": "observed", "value": true, "confidence": "medium"},
+        "windowLayout": {"status": "occluded", "value": null, "confidence": null}
+      }
+    },
+    "8808625NH2580N": {
+      "sha256": "2743aed5162cbf3d132d6dc34381ff1b0e3e32591d30e690a2c0fa3358677ff2",
+      "dateLabel": null,
+      "notes": "Casa de revoco vermello escuro e duas plantas; carpinteria escura e ocos irregulares, marquesiña baixa na entrada e cheminea alta vermella. Os postes ocultan parte da fachada e non se ve unha data verificable.",
+      "attributes": {
+        "floors": {"status": "observed", "value": 2, "confidence": "high"},
+        "roofType": {"status": "observed", "value": "gable", "confidence": "medium"},
+        "roofCover": {"status": "observed", "value": "tile", "confidence": "high"},
+        "chimneyCount": {"status": "observed", "value": 1, "confidence": "medium"},
+        "windowFrames": {"status": "observed", "value": "dark", "confidence": "high"},
+        "windowLayout": {"status": "observed", "value": "irregular", "confidence": "high"},
+        "stoneWall": {"status": "observed", "value": true, "confidence": "high"}
+      }
+    }
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "entries": [
+    {
+      "ref": "8712102NH2581S",
+      "source": {"src": "fotos_catastro/8712102NH2581S.jpg", "sha256": "e8de60e8faefbd85a50d203f3450e03b752c8511baeec2cb3277503073337d44", "dateLabel": "FEBRERO 2015", "placement": "approximate"},
+      "footprint": [[-79.57, -1169.16], [-85.61, -1167.94], [-87.65, -1178.33], [-78.68, -1180.1], [-76.88, -1171.26], [-79.82, -1170.71]],
+      "parcel": [[-71.3, -1206.4], [-68.7, -1194.8], [-62.7, -1166.2], [-126, -1155.3], [-131.2, -1177.7], [-134.1, -1190.8]],
+      "site": {
+        "unconfirmedLegacyHorreos": [[-77.84, -1168.18, 3.11, 1.34, -0.7854, 69.81, 5.29]],
+        "palm": [-70.99, -1172.09],
+        "tree": [-87, -1184],
+        "fence": [[-95, -1188], [-71, -1192]],
+        "lawn": [[-96, -1193], [-71, -1197], [-64, -1168], [-72, -1166], [-76.85, -1171.26], [-78.66, -1180.13], [-87.67, -1178.35], [-96, -1177]]
+      },
+      "base": 69.05,
+      "eave": 75.19,
+      "roof": [-82.12, -1174.03, 5.29, 4.6, 1.3761, "h", 76.99],
+      "frontEdge": 2,
+      "garageEdge": 2,
+      "terraceLevel": 72.05,
+      "openings": [
+        {"edge": 2, "u": 0.26, "width": 2.8, "bottom": 69.15, "height": 2.4, "kind": "garage"},
+        {"edge": 2, "u": 0.22, "width": 0.85, "bottom": 72.8, "height": 1.2, "kind": "shutter"},
+        {"edge": 2, "u": 0.75, "width": 0.95, "bottom": 72.05, "height": 2.15, "kind": "door"},
+        {"edge": 3, "u": 0.25, "width": 0.8, "bottom": 72.9, "height": 1.2, "kind": "shutter"},
+        {"edge": 3, "u": 0.84, "width": 0.8, "bottom": 72.9, "height": 1.2, "kind": "window"}
+      ],
+      "chimney": [-79.09, -1174.93, 77.33],
+      "stonePanel": {"edge": 2, "u0": 0.55, "u1": 0.96, "bottom": 72.05, "top": 75.19}
+    },
+    {
+      "ref": "8611701NH2581S",
+      "source": {"src": "fotos_catastro/8611701NH2581S.jpg", "sha256": "c9bc3a1918ac0776822ded264283f93d697569fe030e92b39848a872977364ba", "dateLabel": "FEBRERO 2015", "placement": "approximate"},
+      "footprint": [[-128.83, -1135.89], [-126.05, -1121.52], [-135.59, -1119.64], [-138.37, -1134.01]],
+      "parcel": [[-140.9, -1118.2], [-143.2, -1129.8], [-143.6, -1133], [-138.5, -1134], [-127.6, -1136.1], [-123.7, -1137], [-120.4, -1120], [-133.1, -1117.3]],
+      "base": 62.71,
+      "eave": 70.38,
+      "roof": [-132.21, -1127.76, 7.34, 4.86, 1.3802, "h", 72.28],
+      "frontEdge": 0,
+      "facadeColor": "#a04f4e",
+      "roofColor": "#c48154",
+      "openings": [
+        {"edge": 0, "u": 0.17, "width": 2.1, "bottom": 62.85, "height": 2.5, "kind": "window", "mullions": {"columns": 4, "rows": 3}, "frameColor": "#f2f1e8", "fillColor": "#617a75"},
+        {"edge": 0, "u": 0.43, "width": 1.15, "bottom": 63.1, "height": 1.6, "kind": "window", "mullions": {"columns": 4, "rows": 3}, "frameColor": "#f2f1e8", "fillColor": "#617a75"},
+        {"edge": 0, "u": 0.6, "width": 1.15, "bottom": 63.1, "height": 1.6, "kind": "window", "mullions": {"columns": 4, "rows": 3}, "frameColor": "#f2f1e8", "fillColor": "#617a75"},
+        {"edge": 0, "u": 0.84, "width": 1.15, "bottom": 63.1, "height": 1.6, "kind": "window", "mullions": {"columns": 4, "rows": 3}, "frameColor": "#f2f1e8", "fillColor": "#617a75"},
+        {"edge": 0, "u": 0.17, "width": 1.3, "bottom": 67.05, "height": 1.6, "kind": "window", "mullions": {"columns": 5, "rows": 3}, "frameColor": "#f2f1e8", "fillColor": "#617a75"},
+        {"edge": 0, "u": 0.36, "width": 1.3, "bottom": 67.05, "height": 1.6, "kind": "window", "mullions": {"columns": 5, "rows": 3}, "frameColor": "#f2f1e8", "fillColor": "#617a75"},
+        {"edge": 0, "u": 0.55, "width": 1.3, "bottom": 67.05, "height": 1.6, "kind": "window", "mullions": {"columns": 5, "rows": 3}, "frameColor": "#f2f1e8", "fillColor": "#617a75"},
+        {"edge": 0, "u": 0.83, "width": 3.3, "bottom": 66.5, "height": 3, "kind": "window", "gallery": {"depth": 0.12, "columns": 6, "rows": 4}, "frameColor": "#f2f1e8", "fillColor": "#617a75"},
+        {"edge": 3, "u": 0.52, "width": 0.85, "bottom": 67.1, "height": 1.6, "kind": "window", "mullions": {"columns": 2, "rows": 3}, "frameColor": "#f2f1e8", "fillColor": "#617a75"},
+        {"edge": 3, "u": 0.5, "width": 0.6, "bottom": 63.3, "height": 1.2, "kind": "window", "mullions": {"columns": 2, "rows": 2}, "frameColor": "#f2f1e8", "fillColor": "#617a75"}
+      ],
+      "chimneys": [
+        {"position": [-134, -1133, 72.1], "base": 70.8, "color": "#dad8bf"},
+        {"position": [-129, -1122, 73.3], "base": 71.2, "color": "#dad8bf"}
+      ],
+      "stoneBands": [
+        {"edge": 0, "u0": 0, "u1": 0.03, "bottom": 62.71, "top": 70.38, "color": "#8e9287"},
+        {"edge": 0, "u0": 0.685, "u1": 0.713, "bottom": 62.71, "top": 70.38, "color": "#8e9287"},
+        {"edge": 3, "u0": 0.97, "u1": 1, "bottom": 62.71, "top": 70.38, "color": "#8e9287"}
+      ],
+      "notes": [
+        "Front edge and opening proportions estimated from one February 2015 image; not calibrated.",
+        "Unseen facades and garden layout are not reconstructed.",
+        "Gallery grid and corner stone simplified."
+      ]
+    }
+  ]
+}

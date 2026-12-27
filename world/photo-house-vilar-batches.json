@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "hamlet": "Vilar",
+  "sourceObservationsSha256": "54b9df1be8df7ef0ae4b73241521843a589f3174af08e8fa05d577ae4ba68dcc",
+  "limits": [
+    "26 local photographs visually reviewed. Only explicit photographed facade edges are replaced.",
+    "Front edge uses the existing cadastral/road-facing entry where consistent with the photograph; orientation and proportions remain estimated, not calibrated.",
+    "Original roofs, other facades, annexes and surroundings remain. No unseen walls are made blank.",
+    "Do not infer gardens, balconies, stairs or grapevines merely from an occluded view.",
+    "Three truncated source photographs required permissive preview decoding only; originals and hashes unchanged."
+  ],
+  "batches": [
+    {"id":"VIL-01","entries":[
+      {"ref":"8607103NH2580N","action":"facade","frontEdge":0,"visibleBase":48.35,"color":"#ddc677","frames":"#e6e6df","facades":[{"edge":0,"openings":[[0.18,0.62,0.16,0.24,"window",3,3],[0.5,0.62,0.1,0.24,"window",2,3],[0.8,0.62,0.16,0.24,"window",3,3],[0.2,0.12,0.1,0.24,"window",2,3],[0.5,0.02,0.13,0.36,"door"],[0.8,0.12,0.12,0.24,"window",2,3]]}],"notes":"Visible opening band starts above local DEM sampled along this frontage; cadastral base/eave remain unchanged. Yellow frontage observed; side window, green gate and canopy need separate edge/site correspondence."},
+      {"ref":"8707102NH2580N","action":"retain","reason":"Open elevated terrace and stair frontage does not match the short existing entry edge unambiguously; preserve the previous architecture rather than filling the open porch."},
+      {"ref":"8709105NH2580N","action":"facade","frontEdge":2,"color":"#d5b778","facades":[{"edge":2,"openings":[[0.18,0.62,0.13,0.25,"window",2,3],[0.5,0.62,0.13,0.25,"window",2,3],[0.82,0.62,0.13,0.25,"window",2,3],[0.18,0.13,0.13,0.25,"window",2,2],[0.5,0.02,0.13,0.38,"door"],[0.82,0.13,0.13,0.25,"window",2,2]]}]},
+      {"ref":"8807401NH2580N","action":"retain","reason":"DEM conceals about 2.4 m of inferred wall; remaining visible height cannot fit two photographed storeys and a normal-sized entrance. Retain previous model pending terrain/volume correspondence."},
+      {"ref":"8807402NH2580N","action":"facade","frontEdge":6,"visibleBase":47.01,"color":"#b7a98a","stone":true,"facades":[{"edge":6,"openings":[[0.2,0.65,0.11,0.2,"window",2,2],[0.65,0.64,0.12,0.22,"window",2,2],[0.21,0.02,0.12,0.36,"door"],[0.66,0.12,0.12,0.25,"window",2,2]]}],"notes":"Visible stone elevation only; yellow garage annex and porch remain prior geometry. Opening band starts above sampled DEM, not below it."},
+      {"ref":"8807403NH2580N","action":"facade","frontEdge":4,"color":"#aaa48e","stone":true,"facades":[{"edge":4,"openings":[[0.53,0.63,0.1,0.24,"window"]]}],"notes":"Photo resolves one small upper opening; lower area hidden by boundary wall and wooden gate."}
+    ]},
+    {"id":"VIL-02","entries":[
+      {"ref":"8807404NH2580N","action":"facade","frontEdge":0,"color":"#c9c8ba","facades":[{"edge":0,"openings":[[0.25,0.64,0.14,0.23,"window",2,2],[0.7,0.64,0.14,0.23,"window",2,2],[0.3,0.15,0.18,0.29,"window",2,2]]}],"notes":"Garage interior on the side is open, not an invented filled door."},
+      {"ref":"8807405NH2580N","action":"facade","frontEdge":2,"color":"#a49b82","stone":true,"facades":[{"edge":2,"openings":[[0.6,0.56,0.15,0.3,"window",2,3]]}],"notes":"Only the visible window on the stone elevation; foreground wall and stairs not mapped."},
+      {"ref":"8807417NH2580N","action":"facade","frontEdge":2,"visibleBase":46.37,"color":"#ada993","stone":true,"facades":[{"edge":2,"openings":[[0.17,0.62,0.12,0.26,"window",2,3],[0.49,0.62,0.12,0.26,"window",2,3],[0.8,0.62,0.12,0.26,"window",2,3],[0.43,0.02,0.12,0.48,"door"],[0.73,0.11,0.14,0.28,"window",2,3]]}],"notes":"Entrance proportions adjusted within the wall band above sampled DEM; base, eave and roof remain cadastral."},
+      {"ref":"8807420NH2580N","action":"retain","reason":"Photo mostly depicts a pergola/courtyard, with utility structures partly hidden; cannot assign that facade to a unique cadastral edge safely."},
+      {"ref":"8808601NH2580N","action":"retain","reason":"Long photograph shows two historic levels but main cadastral wall height is only 3.30 m; resolve split volume/eave correspondence before placing two rows of openings."},
+      {"ref":"8808603NH2580N","action":"facade","frontEdge":2,"visibleBase":48.24,"color":"#a09c8b","stone":true,"facades":[{"edge":2,"openings":[[0.45,0.02,0.24,0.78,"door"]]}],"notes":"Small stone shed at the lane corner; door fills most of the visible wall band above DEM, not a tiny opening below ground."}
+    ]},
+    {"id":"VIL-03","entries":[
+      {"ref":"8808604NH2480N","action":"retain","reason":"Photographed stone frontage identified, but cadastral ring contains an intermediate zero-length edge. Preserve previous model until edge identity is resolved; do not reindex observed edges silently."},
+      {"ref":"8808605NH2580N","action":"facade","frontEdge":2,"visibleBase":51.51,"color":"#e1e1d8","facades":[{"edge":2,"openings":[[0.18,0.62,0.13,0.26,"window",3,3],[0.5,0.62,0.13,0.26,"window",3,3],[0.82,0.62,0.13,0.26,"window",3,3],[0.18,0.12,0.13,0.26,"window",3,3],[0.5,0.02,0.13,0.37,"door"],[0.82,0.12,0.13,0.26,"window",3,3]]}],"photoDetails":[{"kind":"trim","opening":0,"color":"#949687","evidence":"Grey stone surround of upper white window."},{"kind":"trim","opening":1,"color":"#949687","evidence":"Grey stone surround of upper white window."},{"kind":"trim","opening":2,"color":"#949687","evidence":"Grey stone surround of upper white window."}],"notes":"Opening band moved above sampled DEM. Grey corner stone and boundary fence visible but their positions are not calibrated."},
+      {"ref":"8808606NH2580N","action":"retain","reason":"Parking and cars conceal almost all candidate frontage; do not invent windows or a facade from parked vehicles."},
+      {"ref":"8808608NH2580N","action":"retain","reason":"Modern open-front house mainly hidden behind gate and boundary. Avoid closing the open portico with a guessed wall; previous architecture retained."},
+      {"ref":"8808611NH2580N","action":"facade","frontEdge":0,"color":"#a39e88","stone":true,"facades":[{"edge":0,"openings":[[0.5,0.04,0.19,0.32,"door"]]}],"notes":"Stone shed frontage with bare grapevine overhead; vine placement not inferred without courtyard mapping."},
+      {"ref":"8808612NH2580N","action":"retain","reason":"Photograph subject is a wooden granary and stone shed, not the selected residential main volume; preserve previous geometry."}
+    ]},
+    {"id":"VIL-04","entries":[
+      {"ref":"8808616NH2580N","action":"facade","frontEdge":2,"color":"#cacbc1","facades":[{"edge":2,"openings":[[0.27,0.67,0.12,0.2,"shutter"],[0.69,0.67,0.12,0.2,"shutter"]]}],"notes":"Retaining wall, palm and bare pergola obscure ground floor; no inferred lower openings."},
+      {"ref":"8808618NH2580N","action":"retain","reason":"Complex seventeen-edge footprint with elevated open porch; a single planar entry facade would hide the veranda. Preserve original pending porch/volume mapping."},
+      {"ref":"8808620NH2580N","action":"facade","frontEdge":9,"color":"#b1a892","stone":true,"frames":"#43634f","facades":[{"edge":9,"openings":[[0.2,0.64,0.13,0.24,"shutter"],[0.7,0.63,0.13,0.24,"shutter"],[0.43,0.02,0.14,0.36,"door"]]}]},
+      {"ref":"8808621NH2580N","action":"facade","frontEdge":9,"color":"#b7aa8f","stone":true,"frames":"#4f6652","facades":[{"edge":9,"openings":[[0.36,0.65,0.12,0.22,"shutter"],[0.72,0.65,0.12,0.22,"shutter"]]}],"notes":"Central protruding stone volume and open lean-to cannot be flattened into invented lower windows."},
+      {"ref":"8808622NH2580N","action":"facade","frontEdge":9,"color":"#b0a58c","stone":true,"frames":"#506851","facades":[{"edge":9,"openings":[[0.25,0.64,0.13,0.24,"shutter"],[0.72,0.64,0.13,0.24,"window",2,2],[0.5,0.06,0.14,0.34,"shutter"]]}],"notes":"Open covered entrance and pots still need a site mapping, not inferred from the upper wall."},
+      {"ref":"8808625NH2580N","action":"facade","dateLabel":null,"frontEdge":7,"visibleBase":54.65,"color":"#a35746","frames":"#547169","facades":[{"edge":7,"openings":[[0.18,0.63,0.13,0.23,"window",2,2],[0.5,0.63,0.13,0.23,"window",2,2],[0.82,0.63,0.13,0.23,"window",2,2],[0.6,0.02,0.13,0.4,"door"]]}],"notes":"Opening band above sampled DEM. No printed photograph date verified; red walls observed, not extrapolated to hidden sides."}
+    ]},
+    {"id":"VIL-05","entries":[
+      {"ref":"8808626NH2580N","action":"facade","dateLabel":null,"frontEdge":7,"visibleBase":55.31,"color":"#a45746","frames":"#547169","facades":[{"edge":7,"openings":[[0.2,0.63,0.13,0.23,"window",2,2],[0.5,0.63,0.13,0.23,"window",2,2],[0.8,0.63,0.13,0.23,"window",2,2],[0.6,0.02,0.13,0.4,"door"]]}],"notes":"Opening band above sampled DEM. No printed photograph date verified; foreground boundary and extension require mapping."},
+      {"ref":"8808627NH2580N","action":"retain","reason":"Same modern open-front scene as 8808608 appears on this distinct reference; ambiguous assignment, do not duplicate an inferred building reconstruction."}
+    ]}
+  ]
+}

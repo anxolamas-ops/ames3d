@@ -1,0 +1,15 @@
+{
+  "width": 5120,
+  "height": 2484,
+  "bytes": 6196153,
+  "sha256": "7957d8bc909869d8ca0d3e26f53ca1609e299a71b349e79fdb71123d8f0caf77",
+  "bounds_south_west_north_east": [
+    42.9168,
+    -8.664,
+    42.928,
+    -8.6326903993
+  ],
+  "source": "IGN PNOA maximum actuality WMS mosaic",
+  "retrievedAt": "2026-11-09T19:08:21.979334+00:00",
+  "attribution": "PNOA cedido por IGN; CC BY 4.0 scne.es"
+}

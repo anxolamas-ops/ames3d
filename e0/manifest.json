@@ -1,0 +1,180 @@
+{
+  "schemaVersion": 1,
+  "project": "Ames 3D v2",
+  "invariants": {
+    "bbox": [42.884152418, -8.664, 42.9168, -8.6326903993],
+    "start": [42.9092, -8.649],
+    "scene": { "date": "2026-08-05", "hour": 11 },
+    "engine": "Three.js 0.160 / WebGL2",
+    "lidarSheets": 12,
+    "orthophotoTiles": 24,
+    "missingSheet": "528-4748 is outside the fixed bbox; do not extend south"
+  },
+  "sources": {
+    "osmRoads": { "file": "osm.json", "timestamp": "2026-10-19T21:49:50Z", "license": "ODbL" },
+    "osmPoi": { "file": "osm_poi.json", "timestamp": "2026-07-15T15:22:01Z", "license": "ODbL" },
+    "sigpac": { "file": "sigpac/recintos.geojson", "upstreamTimestamp": null, "note": "local cached FEGA geometry; no upstream version timestamp recorded" },
+    "lidar": { "file": "world/", "acquisitionDate": null, "note": "flight date not established in the current workspace metadata" }
+  },
+  "captureDefaults": {
+    "viewportCssPx": [1024, 768],
+    "devicePixelRatio": 1.5,
+    "renderScale": 1,
+    "quality": "high",
+    "helpOverlay": false,
+    "navMode": "flight",
+    "toneMapping": "AgX",
+    "toneMappingExposure": 1,
+    "settleMs": 1200
+  },
+  "views": [
+    {
+      "id": "start",
+      "target": [42.9092, -8.649],
+      "heading": 0.47,
+      "distance": 260,
+      "elevation": 0.6,
+      "anchor": { "source": "zone.json", "id": "start", "status": "fixed invariant" }
+    },
+    {
+      "id": "pedrouzos-understory",
+      "target": [42.9091698, -8.6489580],
+      "heading": 0.75,
+      "distance": 62,
+      "elevation": 0.7,
+      "anchor": { "source": "osm_poi.json", "id": 2496638516, "kind": "place=hamlet · Pedrouzos", "supportRadiusM": 55, "transitionM": 15, "status": "temporary visual review support; existing understory cards and masks only; not a coverage claim" }
+    },
+    {
+      "id": "junction-t-ac453",
+      "target": [42.8928944, -8.6521771],
+      "heading": 0.6,
+      "distance": 85,
+      "elevation": 0.5,
+      "anchor": { "source": "osm.json", "id": 613700841, "kind": "shared OSM road node", "ways": [31878654, 52464510, 138276922], "status": "three same-level arms" }
+    },
+    {
+      "id": "junction-x",
+      "target": [42.8884621, -8.6411165],
+      "heading": -0.6,
+      "distance": 95,
+      "elevation": 0.5,
+      "anchor": { "source": "osm.json", "id": 613700695, "kind": "shared OSM road node", "ways": [242156041, 242156051], "status": "four same-level arms" }
+    },
+    {
+      "id": "junction-oblique",
+      "target": [42.9084423, -8.6559555],
+      "heading": 1.0,
+      "distance": 70,
+      "elevation": 0.45,
+      "anchor": { "source": "osm.json", "id": 1161706186, "kind": "shared OSM road node", "ways": [100491129, 100491147, 242156073], "status": "three same-level arms; short segments" }
+    },
+    {
+      "id": "bridge-ac453-pilot",
+      "target": [42.8896296, -8.649496],
+      "heading": 0.65,
+      "distance": 45,
+      "elevation": 0.42,
+      "anchor": { "source": "osm.json", "id": 242156042, "kind": "bridge road way", "waterwayId": 100520274, "waterwayName": "Rego dos Pasos", "status": "bridge=yes, layer=1; endpoints share OSM nodes with level-0 approach ways" }
+    },
+    {
+      "id": "curve-grade-ac453",
+      "target": [42.8910099, -8.6512048],
+      "heading": 0.3,
+      "distance": 80,
+      "elevation": 0.4,
+      "anchor": { "source": "osm.json + world/dem.bin", "id": 31878654, "kind": "AC-453 curve", "derivedGradePercent": -6.5, "gradeWindowM": 20, "status": "grade derived from current DEM; verify visually" }
+    },
+    {
+      "id": "mapped-gate-access",
+      "target": [42.9101271, -8.654778],
+      "heading": 0.4,
+      "distance": 55,
+      "elevation": 0.42,
+      "anchor": { "source": "osm_poi.json", "id": 11459573105, "kind": "barrier=gate, access=permit", "nearestServiceWays": [1234603897, 1234603898], "nearestCadastreBuildingDistanceM": 31.9, "status": "mapped gate; relationship to a specific house/patio is not field-verified" }
+    },
+    {
+      "id": "wall-lidar-slope",
+      "target": [42.8889969, -8.6468063],
+      "heading": -0.6,
+      "distance": 38,
+      "elevation": 0.58,
+      "anchor": { "source": "osm_poi.json + world/dem.bin", "id": 629908152, "kind": "barrier=wall", "lengthM": 14.3, "demReliefM": 0.73, "status": "mapped wall; slope measured in current DEM" }
+    },
+    {
+      "id": "forest-ground",
+      "target": [42.8951427, -8.6603373],
+      "heading": 0.5,
+      "distance": 65,
+      "elevation": 0.16,
+      "anchor": { "source": "world/trees.bin", "kind": "LiDAR tree cluster centroid", "cellSizeM": 128, "treeCount": 342, "nearestRoadWay": 563955358, "status": "derived canopy sample; not a botanical inventory" }
+    },
+    {
+      "id": "forest-aerial",
+      "target": [42.8951427, -8.6603373],
+      "heading": 0.5,
+      "distance": 240,
+      "elevation": 1.05,
+      "anchor": { "source": "world/trees.bin", "kind": "same LiDAR tree cluster viewed from above", "cellSizeM": 128, "treeCount": 342 }
+    },
+    {
+      "id": "forest-extension-ground",
+      "target": [42.89586249450751, -8.66281555183346],
+      "heading": 0.5,
+      "distance": 38,
+      "elevation": 0.24,
+      "anchor": { "source": "orto/o_-2_0.jpg + world/trees.bin", "kind": "B1 visual understory support", "supportId": "forest-ext-xm1180-z510-r40-t10", "centerLocalXZ": [-1180, 510], "radiusM": 40, "transitionM": 10, "lidarTreesWithin40m": 52, "status": "derived canopy support; no botanical inventory; orthophoto and LiDAR dates unconfirmed" }
+    },
+    {
+      "id": "forest-extension-aerial",
+      "target": [42.89586249450751, -8.66281555183346],
+      "heading": 0.5,
+      "distance": 120,
+      "elevation": 1.05,
+      "anchor": { "source": "orto/o_-2_0.jpg + world/trees.bin", "kind": "same B1 support viewed from above", "supportId": "forest-ext-xm1180-z510-r40-t10", "centerLocalXZ": [-1180, 510], "radiusM": 40, "transitionM": 10, "lidarTreesWithin40m": 52, "status": "derived canopy support; no botanical inventory; orthophoto and LiDAR dates unconfirmed" }
+    },
+    {
+      "id": "sigpac-crop",
+      "target": [42.8978833, -8.6525469],
+      "heading": -0.8,
+      "distance": 150,
+      "elevation": 0.72,
+      "anchor": { "source": "sigpac/recintos.geojson", "id": "15-2-0-0-503-9000-3", "kind": "SIGPAC recinto", "class": 2, "declaredProduct": "RAYGRASS ANUAL", "areaM2": 24170, "status": "SIGPAC-derived crop class; not a field survey" }
+    },
+    {
+      "id": "stream-rego-dos-pasos",
+      "target": [42.8855236, -8.6489992],
+      "heading": 0.7,
+      "distance": 120,
+      "elevation": 0.48,
+      "anchor": { "source": "osm.json", "id": 100520274, "kind": "waterway=river", "name": "Rego dos Pasos" }
+    },
+    {
+      "id": "singular-pazo-quintans",
+      "target": [42.8958329, -8.6543234],
+      "heading": -0.9,
+      "distance": 75,
+      "elevation": 0.6,
+      "anchor": { "source": "osm_poi.json", "id": 1234602721, "kind": "building=yes, historic=manor", "name": "Pazo de Quintáns", "status": "OSM footprint/tag only; visual condition and details unverified" }
+    }
+  ],
+  "route": [
+    "start",
+    "junction-t-ac453",
+    "junction-x",
+    "junction-oblique",
+    "bridge-ac453-pilot",
+    "curve-grade-ac453",
+    "mapped-gate-access",
+    "wall-lidar-slope",
+    "forest-ground",
+    "forest-aerial",
+    "sigpac-crop",
+    "stream-rego-dos-pasos",
+    "singular-pazo-quintans"
+  ],
+  "notMappedOrNotVerified": [
+    "No parra/emparrado with locally reviewed position is available; the SIGPAC crop view is not a parra claim.",
+    "The mapped gate and nearest Catastro building do not establish a specific house-portal-patio chain.",
+    "The Pazo OSM polygon is not sufficient to assert current facade materials or condition."
+  ]
+}
