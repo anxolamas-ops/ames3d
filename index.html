@@ -157,6 +157,23 @@
     #timePanel { gap:6px; padding:8px; top:10px; }
     #minimap { width:min(30vw,28vh,130px); height:auto; }
   }
+  html:not(.debug) :is(#fps,#exportBtn,#benchmarkStart,#benchmarkTools,#benchmarkStatus,#edgeBenchmarkHelp),
+  #photoLegend[hidden], #moreMenu:not([open]) #moreActions { display:none !important; }
+  #moreActions { min-width:min(200px,75vw); }
+  #timePanel:has(#moreMenu[open]) { z-index:7; }
+  #closeHelp { float:right; cursor:pointer; padding:7px 10px; border:1px solid #687383; border-radius:7px; color:white; background:#202633; }
+  #help { z-index:5; }
+  #touchGuide { margin-bottom:10px; }
+  @media (pointer:coarse), (max-width:900px) {
+    #keyboardGuide { display:none; }
+    #timePanel button, #moreSummary { min-height:34px; box-sizing:border-box; }
+    #moreSummary { line-height:24px; }
+    #moreActions { max-height:46dvh; }
+    body #help, body[class] #help, body.outer-dem-active.valley-ortho-active #help {
+      top:12px; bottom:auto; max-height:calc(100dvh - 125px); overflow:auto;
+      background:rgba(12,17,23,.96); left:12px; right:12px; max-width:410px; box-sizing:border-box;
+    }
+  }
 </style>
 <script type="importmap">
 { "imports": {
@@ -183,7 +200,6 @@
 <div id="clockBox"><div id="fps"></div></div>
 
 <div id="timePanel">
-  <button id="navBtn">Conducir (M)</button>
   <button id="streetBtn" type="button" aria-pressed="false" title="Sitúa a cámara a 1,65 m sobre terreo ou vía; non permite tellados">Situar cámara</button>
   <button id="returnFlightBtn" class="hidden" type="button">Volver ao voo</button>
   <button id="cadBtn" title="Capa de parcelas do Catastro (P). Clic nunha parcela para ver a súa ficha">Parcelas (P)</button>
@@ -193,13 +209,14 @@
     <span class="envelope">Envolvente</span><span class="partial">Parcial</span><span>Sen reconstruír</span>
   </span>
   <div id="searchBox"><input id="search" type="search" placeholder="Buscar: 65/12, referencia, lugar, rúa" autocomplete="off" spellcheck="false"><div id="searchRes" class="hidden"></div></div>
-  <button id="helpBtn" title="Mostrar/ocultar as instrucións (H)">Axuda (H)</button>
   <button id="civilTimeBtn" type="button" aria-controls="civilTimePanel" aria-expanded="false">Data e hora solar</button>
   <details id="moreMenu">
     <summary id="moreSummary">Máis</summary>
     <div id="moreActions">
+      <button id="navBtn">Conducir (M)</button>
       <button id="qualBtn" title="Cambia a calidade e recarga (Q)">Calidade: alta</button>
       <button id="exportBtn" title="Descarga un .glb coa zona arredor do punto de vista">Exportar glTF</button>
+      <button id="helpBtn" title="Mostrar/ocultar as instrucións (H)">Axuda (H)</button>
       <button id="viewInfoBtn" type="button" aria-controls="viewInfoPanel" aria-expanded="false">Sobre esta vista</button>
       <button id="benchmarkStart" type="button" aria-describedby="benchmarkStatus">Proba de rendemento (72 s)</button>
       <div id="benchmarkTools" hidden aria-describedby="benchmarkStatus">
@@ -266,7 +283,16 @@
   <p>Luz indirecta e reflexos actualízanse ao cambiar a hora; estación e fotos fixas. A sombra é local e só do terreo.</p>
 </aside>
 
-<div id="help">
+<div id="help" class="hidden">
+  <button type="button" id="closeHelp">Pechar</button>
+  <div id="touchGuide"><b>Xestos táctiles</b><br>
+  <b>Mover:</b> arrastra cun dedo.<br>
+  <b>Xirar:</b> desliza dous dedos xuntos á esquerda ou á dereita, mantendo a separación.<br>
+  <b>Inclinar:</b> desliza os dous dedos arriba ou abaixo.<br>
+  <b>Zoom:</b> separa ou xunta os dedos.<br>
+  <b>Situar cámara:</b> toca o terreo e arrastra para mirar arredor. Usa «Volver ao voo» para saír.<br>
+  <b>Parcelas:</b> activa a capa e toca unha parcela para ver a ficha.</div>
+  <div id="keyboardGuide">
   <b>Voo (rato)</b><br>
   Arrastrar: mover · Roda: achegar/afastar<br>
   Botón dereito ou <kbd>Maiús</kbd>+arrastrar: rotar e inclinar<br>
@@ -282,6 +308,7 @@
   <b>Xeral</b><br>
   <kbd>T</kbd> panel · <kbd>L</kbd> nomes dos lugares · <kbd>P</kbd> parcelas<br>
   <kbd>Q</kbd> calidade (agora: <span id="qualTxt"></span>) · <kbd>H</kbd> ocultar axuda
+  </div>
   <div class="cred">Datos: Catastro (DG Catastro), OpenStreetMap (ODbL), PNOA © IGN, LiDAR CNIG (CC BY 4.0), usos SIGPAC (FEGA).
     Texturas ambientCG (CC0). Motor three.js (MIT). Especies de árbores, farolas, tendido eléctrico e cultivos non declarados estimados.</div>
 </div>
@@ -319,10 +346,34 @@
 </button>
 <script>
 (() => {
-  const panel = document.getElementById('timePanel');
+  const byId = id => document.getElementById(id);
+  const panel = byId('timePanel');
+  const more = byId('moreMenu');
+  document.documentElement.classList.toggle('debug', new URLSearchParams(location.search).get('debug') === '1');
+  const photos = byId('photoLayerToggle');
+  const updateLegend = () => { byId('photoLegend').hidden = !photos.checked; };
+  photos.addEventListener('change', updateLegend);
+  addEventListener('pageshow', updateLegend);
+  updateLegend();
+  byId('closeHelp').onclick = () => byId('helpBtn').click();
+  document.addEventListener('click', event => {
+    if (!more.contains(event.target) || event.target.closest('#navBtn,#helpBtn,#viewInfoBtn,#qualBtn')) more.open = false;
+  });
+  const touch = matchMedia('(pointer:coarse), (max-width:900px)');
+  const nav = byId('navBtn');
+  const labels = () => {
+    for (const [button, key] of [[nav,'M'],[byId('cadBtn'),'P'],[byId('helpBtn'),'H']]) {
+      const label = button.textContent.replace(/ [(][MPH][)]$/, '') + (touch.matches ? '' : ' (' + key + ')');
+      if (button.textContent !== label) button.textContent = label;
+    }
+  };
+  new MutationObserver(labels).observe(nav, {childList:true});
+  touch.addEventListener('change', labels);
+  labels();
   const toggle = document.getElementById('menuToggle');
   function sync() {
     const hidden = panel.classList.contains('hidden');
+    if (hidden) more.open = false;
     document.documentElement.classList.toggle('cleanView', hidden);
     toggle.setAttribute('aria-expanded', String(!hidden));
     toggle.title = hidden ? 'Mostrar menú e minimapa' : 'Ocultar controis e minimapa';
