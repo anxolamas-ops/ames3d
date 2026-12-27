@@ -140,6 +140,23 @@
     #viewBox { flex: 1 1 100%; justify-content: space-between; }
     #viewSel { max-width: none; flex: 1; min-width: 0; }
   }
+
+  #menuToggle {
+    position:fixed; z-index:8; right:max(12px,env(safe-area-inset-right));
+    bottom:calc(58px + env(safe-area-inset-bottom)); width:46px; height:46px;
+    background:rgba(13,20,25,.89); border:1px solid #ffffff73; border-radius:14px;
+    color:white; box-shadow:0 2px 8px #0005; cursor:pointer; touch-action:manipulation;
+    display:grid; place-items:center; padding:0;
+  }
+  #menuToggle:focus-visible { outline:3px solid #ffcf5a; }
+  #menuToggle[aria-expanded="false"] { bottom:calc(12px + env(safe-area-inset-bottom)); }
+  #menuToggle[aria-expanded="false"] .fold, #menuToggle[aria-expanded="true"] .openMenu { display:none; }
+  html.cleanView body > :is(#mapBox,#clockBox,#hud,#help,#viewInfoPanel,#civilTimePanel,
+    #cadPanel,#cadLabels,#photoMarkersOverlay,aside,footer,[role="status"]) { display:none !important; }
+  @media (max-width: 900px) {
+    #timePanel { gap:6px; padding:8px; top:10px; }
+    #minimap { width:min(30vw,28vh,130px); height:auto; }
+  }
 </style>
 <script type="importmap">
 { "imports": {
@@ -294,6 +311,33 @@
 <div id="toast"></div>
 <div id="cadPanel" class="hidden"></div>
 
+<button id="menuToggle" type="button" aria-controls="timePanel mapBox" aria-expanded="true" aria-label="Ocultar controis e minimapa">
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path class="openMenu" d="M3 5h18M3 12h18M3 19h18"/>
+    <path class="fold" d="M5 5l14 14M19 5L5 19"/>
+  </svg>
+</button>
+<script>
+(() => {
+  const panel = document.getElementById('timePanel');
+  const toggle = document.getElementById('menuToggle');
+  function sync() {
+    const hidden = panel.classList.contains('hidden');
+    document.documentElement.classList.toggle('cleanView', hidden);
+    toggle.setAttribute('aria-expanded', String(!hidden));
+    toggle.title = hidden ? 'Mostrar menú e minimapa' : 'Ocultar controis e minimapa';
+    toggle.setAttribute('aria-label', toggle.title);
+  }
+  if (matchMedia('(max-width: 600px), (pointer: coarse) and (max-width: 1000px)').matches)
+    panel.classList.add('hidden');
+  new MutationObserver(sync).observe(panel, {attributes:true, attributeFilter:['class']});
+  toggle.addEventListener('click', () => {
+    panel.classList.toggle('hidden');
+    toggle.blur();
+  });
+  sync();
+})();
+</script>
 <script type="module" src="js/main.js"></script>
 </body>
 </html>
